@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phys-sim · deterministic physics with a measured uncertainty layer</title>
+<meta name="description" content="A private Rust physics workspace: deterministic sphere dynamics, seeded ensembles, a fixed-clock game loop, and every claim backed by a reproducible artifact.">
+<link rel="canonical" href="https://vmattraa.me/projects/phys-sim.html">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Vansh Mattraa <span>/ work</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/projects/" aria-current="page">Projects</a>
+      <a href="/research/">Research</a>
+      <a href="/writing/">Notes</a>
+      <a href="/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <p class="eyebrow">Private project · Rust · 2026</p>
+  <h1>phys-sim</h1>
+  <p class="subtitle">A deterministic sphere-dynamics engine with a seeded uncertainty layer. The numbers below come from recorded local measurements.</p>
+  <p class="byline">Updated 2026-12-15 · local repository, not published</p>
+
+  <h2>What it is</h2>
+  <p>phys-sim is a cargo workspace of six crates around one question: what does a
+  simulation actually guarantee, and what happens to that guarantee when the inputs
+  are uncertain?</p>
+  <ul>
+    <li><strong>phys-core</strong>: vectors, math, and fixed-step accumulation. No unsafe code.</li>
+    <li><strong>phys-dynamics</strong>: the world, broadphase, and the sequential contact solver.</li>
+    <li><strong>phys-prob</strong>: seeded ensembles over uncertain inputs. The measurements below come from here.</li>
+    <li><strong>phys-game</strong>: a fixed clock, recorded input streams, and episode outcomes instead of raw positions.</li>
+    <li><strong>phys-sandbox</strong>: the headless runner that produces the frozen legacy trace.</li>
+    <li><strong>phys-bench</strong>: the measurement harness and the analytic oracle.</li>
+  </ul>
+
+  <h2>Design invariants</h2>
+  <ul>
+    <li><code>unsafe_code = "forbid"</code> across the whole workspace.</li>
+    <li>Everything replays from an explicit seed. There is no global random state and no OS entropy in the probabilistic layer.</li>
+    <li>A frozen 2,400-step legacy trace must stay byte-identical across changes. Its sha256 (<code>8358507b…</code>) was re-verified on 2026-12-15 after the uncertainty layer landed.</li>
+    <li>Every claim passes the same gate first: <code>cargo fmt</code>, clippy with warnings denied, locked workspace tests, and a locked release build. Current state: 68 tests green.</li>
+  </ul>
+
+  <h2>Measured results</h2>
+
+  <h3>Rebound heights vs the ideal law</h3>
+  <p>Two thousand spheres were dropped from 2 m with restitution drawn uniformly
+  from [0.5, 0.9] at a 1/240 s substep. Energy conservation predicts the first
+  rebound apex at <code>r + e²(h − r)</code>. All 2,000 first rebounds completed
+  inside the horizon, and the measured apexes sit on average <strong>1.15% below
+  the ideal</strong> (5th percentile −1.20%, 95th percentile −1.08%). The bias is
+  stable across the ensemble, which points at the solver's contact response rather
+  than at sampling noise.</p>
+
+  <h3>Does control matter? A paired game experiment</h3>
+  <p>One thousand twenty-four <em>paired</em> episodes: the same launch draw
+  (vx ~ N(0, 4) m/s) runs twice, once under a centre-seeking controller and once
+  with no input at all, on a bounded 3 m strip with a 720-tick budget. The
+  controller survives <strong>96.5%</strong> of episodes; the bare episode
+  survives <strong>70.7%</strong>. The controller helped 264 episodes, hurt 0,
+  and left 760 unchanged: 724 where both arms reached the budget, 36 where both
+  lost the ball early.</p>
+
+  <h3>Contact-solver budget, frozen experiment</h3>
+  <p>A frozen v2 measurement of the solver's stopping rule, kept as an artifact so
+  the numbers cannot drift:</p>
+  <table>
+    <tr><th>Stack size</th><th class="num">Sweeps to 1e-4 m/s</th><th class="num">Residual load error</th></tr>
+    <tr><td>8 bodies</td><td class="num">120</td><td class="num">1.06%</td></tr>
+    <tr><td>16 bodies</td><td class="num">408</td><td class="num">2.31%</td></tr>
+    <tr><td>32 bodies</td><td class="num">1345</td><td class="num">4.80%</td></tr>
+  </table>
+  <p>Sweep cost grows roughly as n<sup>1.74</sup> while load error still ends at
+  4.80%. The uncomfortable part: in the 32-body stack, peak sampled kinetic
+  energy reached <strong>5.5×</strong> the available gravitational potential
+  energy. The solver was injecting energy, and its convergence flag reported
+  nothing wrong. The next step is a stopping-rule intervention with matched
+  fixed-sweep controls; warm-started impulses stay deferred so they cannot
+  confound that result.</p>
+
+  <div class="note">Status: private and local. The repository is not published and
+  the numbers above come from artifacts kept on one machine. Nothing here is
+  peer-reviewed, and the engine's own documentation labels the frozen experiment
+  as exactly that: frozen.</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Vansh Mattraa</span>
+    <span>Built as static HTML. No trackers.</span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

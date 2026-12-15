@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# local tool state
+.serena/
+
+# local virtualenvs
+.venv/

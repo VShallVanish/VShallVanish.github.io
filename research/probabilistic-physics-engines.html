@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probabilistic physics and game engines · working note</title>
+<meta name="description" content="A working research note on uncertainty in rigid-body simulation: batched differentiable engines, explicit covariance propagation, and seeded ensembles over deterministic solvers, with measured results from a Rust engine.">
+<link rel="canonical" href="https://vmattraa.me/research/probabilistic-physics-engines.html">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Vansh Mattraa <span>/ work</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/projects/">Projects</a>
+      <a href="/research/" aria-current="page">Research</a>
+      <a href="/writing/">Notes</a>
+      <a href="/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <p class="eyebrow">Working note · draft · not peer-reviewed</p>
+  <h1>Probabilistic physics and game engines</h1>
+  <p class="subtitle">What it means for a rigid-body engine to return a distribution, and how to measure one honestly.</p>
+  <p class="byline">Vansh Mattraa · 2026-12-15 · working note</p>
+
+  <h2>1. The question</h2>
+  <p>Deterministic engines answer "where does this body go." Game designers and
+  robot simulators usually need a different question: <em>how often</em>, and
+  <em>how sure</em>. A probabilistic physics engine returns a distribution over
+  outcomes instead of a single trajectory. The word "probabilistic" hides at
+  least three very different designs, and conflating them is the easiest way to
+  build something that looks uncertain but means nothing.</p>
+
+  <h2>2. Three families</h2>
+
+  <h3>Family A: batched and differentiable simulation</h3>
+  <p>Brax (Freeman et al., NeurIPS 2021 Datasets and Benchmarks Track) runs
+  thousands of independent environments on accelerators and exposes gradients
+  through the simulator [1]. This family buys scale and gradient access. It does
+  not, by itself, answer what happens when the <em>inputs</em> are uncertain:
+  batching N worlds is N answers, not a distribution over one world's
+  parameters.</p>
+
+  <h3>Family B: explicit uncertainty propagation</h3>
+  <p>The Bremen group carries uncertainty inside the solver as a covariance
+  matrix over the state (position, velocity, orientation, angular velocity).
+  Their ICRA 2024 paper introduces a surrogate model for Gaussian positional
+  uncertainty with a non-uniform sphere hierarchy, reporting efficiency several
+  orders of magnitude above sampling-based methods with similar outcomes [2].
+  The extended WSCG 2026 paper compares four approaches, linearization,
+  surrogate models, persistent sigma points, and local sampling, against Monte
+  Carlo using the Wasserstein distance: the approximations run about an order
+  of magnitude faster than sampling while preserving competitive accuracy, with
+  the surrogate fastest and persistent sigma points most accurate overall [3].
+  Two caveats from that work deserve emphasis: the findings are specific to its
+  own penalty-based simulator, and uncertainty grows over time absent external
+  measurements, because event-driven velocity jumps are exactly where smooth
+  estimators struggle.</p>
+
+  <h3>Family C: seeded ensembles over a deterministic engine</h3>
+  <p>The third family changes nothing inside the solver. It draws uncertain
+  parameters from an explicit seed, runs the deterministic engine once per draw,
+  and reports the distribution of outcomes. This is the approach of the
+  <code>phys-prob</code> crate described below, and it is the only one of the
+  three that leaves a frozen deterministic codebase untouched.</p>
+
+  <h2>3. A minimal implementation, and its contract</h2>
+  <p><code>phys-prob</code> (Rust, part of the private <code>phys-sim</code>
+  workspace) propagates uncertainty over a sphere-dynamics engine under four
+  tested obligations:</p>
+  <ul>
+    <li><strong>Replay.</strong> The same seed reproduces the ensemble bit for
+    bit. There is no global random state and no OS entropy.</li>
+    <li><strong>Locality.</strong> Trial <em>i</em> produces identical results
+    no matter how many trials were requested, so ensembles grow incrementally.</li>
+    <li><strong>Persistence.</strong> Each uncertain parameter is drawn once per
+    trial and held fixed. Re-drawing per substep injects white noise into the
+    contact solver: the world would not have one true-but-unknown gravity, and
+    averaging could not recover one.</li>
+    <li><strong>Collapse.</strong> When every distribution is degenerate, the
+    ensemble reproduces a hand-built deterministic world exactly. This is the
+    guard against a probabilistic layer that quietly changes the physics it
+    claims to sample.</li>
+  </ul>
+
+  <h2>4. What has been measured</h2>
+  <p>All numbers below come from the gated workspace on 2026-12-15 (68 tests,
+  clippy with warnings denied, locked release build; the frozen legacy solver
+  trace re-verified byte-identical).</p>
+  <ul>
+    <li><strong>Free fall.</strong> With no contact, 8,000 ensemble members
+    match the integrator's exact discrete solution
+    (<code>y_n = y_0 + n v_0 dt + g dt^2 n(n+1)/2</code>) in both mean and
+    spread, checked against the closed form rather than against the code under
+    test.</li>
+    <li><strong>Rebound.</strong> 2,000 drops from 2 m with restitution drawn
+    from U(0.5, 0.9): every first rebound completed inside the horizon, apex
+    height correlates strongly with restitution (r &gt; 0.9), and measured
+    apexes sit on average 1.15% below the ideal energy-conservation law
+    <code>r + e²(h − r)</code>, with the 5th-to-95th percentile spanning only
+    0.12 points. The bias is stable across the ensemble, which points at the
+    solver's contact response, not at sampling noise.</li>
+    <li><strong>Scoring.</strong> The empirical CRPS of a normal sample forecast
+    converges to its closed form within 0.01 at 20,000 samples, so the
+    distributional summaries themselves are checkable.</li>
+    <li><strong>Does control matter?</strong> A paired game experiment: 1,024
+    episodes where the same launch draw (vx ~ N(0, 4) m/s) runs twice, once
+    under a centre-seeking controller and once with no input. The controller
+    survives 96.5% of episodes versus 70.7% bare; it helped 264, hurt 0, and
+    left 760 unchanged. Pairing on the draw isolates the policy effect.</li>
+  </ul>
+
+  <h2>5. One hypothesis, explicitly untested</h2>
+  <div class="note"><strong>Status: proposed, not measured.</strong> Persistent
+  sigma points should approximate smooth free flight efficiently, exactly where
+  the Bremen results suggest, but lose distributional fidelity around discrete
+  events: contacts, and in a game setting, survival boundaries. The test is a
+  matched-budget comparison: sigma-point propagation versus seeded Monte Carlo
+  at equal simulation cost, scored with the Wasserstein distance and CRPS on
+  both smooth and contact-heavy scenarios. Until that runs, it is a question,
+  not a finding.</div>
+
+  <h2>6. Threats to validity</h2>
+  <ul>
+    <li>Single sphere, no joints, no body-body contact in the probabilistic
+    scenarios. Nothing here validates multi-contact stacks under uncertainty.</li>
+    <li>All inputs are synthetic (uniform, Gaussian). There is no real-world
+    calibration data, so measured biases say nothing about physical truth.</li>
+    <li>The integrator is f32; run-to-run noise of order 1e-3 m is expected and
+    is not a sampling failure.</li>
+    <li>Bit-identical replay is guaranteed within a build, not across
+    platforms: the normal draws go through libm transcendentals.</li>
+    <li>The engine is private and one machine's worth of artifacts; the numbers
+    are reproducible locally but not yet independently.</li>
+  </ul>
+
+  <h2>References</h2>
+  <ol class="refs">
+    <li>C. D. Freeman, E. Frey, A. Raichuk, S. Girgin, I. Mordatch, O. Bachem.
+    "Brax: A Differentiable Physics Engine for Large Scale Rigid Body
+    Simulation." NeurIPS 2021 Datasets and Benchmarks Track.
+    arXiv:2106.13281.</li>
+    <li>H. Meißenhelter, R. Weller, G. Zachmann. "Uncertain Physics for Robot
+    Simulation in a Game Engine." ICRA 2024, University of Bremen.</li>
+    <li>H. Meißenhelter, F. Kenghagho Kenfack, R. Weller, G. Zachmann.
+    "Exploring Approaches for Rigid Body Dynamics with Uncertainty." WSCG 2026.</li>
+  </ol>
+  <p class="byline">Citations point to the authors' papers and arXiv records. Speed and accuracy claims in [2] and [3] belong to those simulators, not to this engine.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Vansh Mattraa</span>
+    <span>Built as static HTML. No trackers.</span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
