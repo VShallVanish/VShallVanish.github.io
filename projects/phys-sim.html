@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>phys-sim · deterministic physics with a measured uncertainty layer</title>
 <meta name="description" content="A private Rust physics workspace: deterministic sphere dynamics, seeded ensembles, a fixed-clock game loop, and every claim backed by a reproducible artifact.">
-<link rel="canonical" href="https://vmattraa.me/projects/phys-sim.html">
+<link rel="canonical" href="https://vshallvanish.github.io/projects/phys-sim.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -30,9 +31,9 @@
   <p class="byline">Updated 2026-12-15 · local repository, not published</p>
 
   <h2>What it is</h2>
-  <p>phys-sim is a cargo workspace of six crates around one question: what does a
+  <p>phys-sim is a cargo workspace built around one question: what does a
   simulation actually guarantee, and what happens to that guarantee when the inputs
-  are uncertain?</p>
+  are uncertain? The crates carrying the measurements below are:</p>
   <ul>
     <li><strong>phys-core</strong>: vectors, math, and fixed-step accumulation. No unsafe code.</li>
     <li><strong>phys-dynamics</strong>: the world, broadphase, and the sequential contact solver.</li>
