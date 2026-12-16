@@ -158,7 +158,7 @@
 
     { id: "phys-sim", group: "work", label: "PHYS-SIM", short: "PHYS", title: "phys-sim", href: "/projects/#phys-sim", parent: "work",
       tint: "#9fe3cd", status: "Rust engine",
-      blurb: "I'm writing a physics engine in Rust. Balls roll down a ramp and bump into things, and every run is compared with the last one to check that it behaves the same way." },
+      blurb: "A Rust physics engine." },
     { id: "vbrowser", group: "work", label: "BROWSER", title: "VBrowser", href: "https://github.com/VShallVanish/VBrowser", parent: "work",
       tint: "#a9d6f5", status: "CS 398 · fall 2024",
       blurb: "I built a text-mode web browser in Python while working through a book. It fetches pages over raw sockets, parses HTML, and lays out text with simple styles. It does not draw images or apply CSS yet." },
@@ -183,7 +183,7 @@
 
     { id: "sig-vr", group: "work", label: "SIG-VR", short: "SIG", title: "SIG-VR", href: "/projects/#sig-vr", parent: "work",
       tint: "#ffb3c7", status: "ongoing",
-      blurb: "I founded the ACM @ UIC Special Interest Group in VR, and I'm still leading an ongoing Unity / Meta Building Blocks spell-casting project." },
+      blurb: "ACM @ UIC VR special interest group; ongoing." },
 
     { id: "probe", group: "lab", label: "PROB. NOTE", short: "PROB", title: "When a program should say 'maybe'", href: "/research/probabilistic-physics-engines.html", parent: "lab",
       tint: "#c9b8ff", status: "note",
@@ -199,10 +199,10 @@
       blurb: "A small scoreboard for AI models running on my laptop, with short, fair test runs instead of giant numbers." },
     { id: "benchmarks", group: "lab", label: "BENCHMARKS", short: "TOK/S", title: "Local benchmarks", href: "/benchmarks/", parent: "lab",
       tint: "#b7e6f5", status: "serving engines", sprite: "benchmarks",
-      blurb: "I keep the raw runs from the models I test on this laptop: engines, quantizations, speed, memory, and the cases that did not go the way I hoped." },
+      blurb: "Raw local model runs." },
     { id: "ml-experiments", group: "lab", label: "ML LAB", short: "ML", title: "ML experiments", href: "/research/#ml-experiments", parent: "lab",
       tint: "#ffd6e2", status: "small studies", sprite: "experiments",
-      blurb: "I run small studies on local models: how quantization changes their mistakes, what survives repeated passes, and which setup I checked and found would not work." },
+      blurb: "Small local model studies." },
 
     { id: "terrain", group: "school", label: "HEIGHT MAP", short: "TERRAIN", title: "From a picture to a landscape", href: "/projects/#cs425-terrain", parent: "school",
       tint: "#9fe3cd", status: "CS 425", sprite: "terrain",
