@@ -2,7 +2,7 @@
  "schema_version": 1,
  "generated": "2026-12-16",
  "machine": "Apple M5 Pro (64 GB)",
- "row_count": 592,
+ "row_count": 597,
  "rows": [
   {
    "id": "r0001",
@@ -10247,6 +10247,91 @@
    "source": "Concurrency profile",
    "notes": "aggregate over 4 clients, profile long-4; endpoint artifact did not name an engine",
    "quality": null
+  },
+  {
+   "id": "r0593",
+   "date": null,
+   "engine": "MLX",
+   "model": "mlx-community/DeepSeek-R1-Distill-Qwen-14B-MLX/DeepSeek-R1-Distill-Qwen-14B-4bit",
+   "family": "DeepSeek",
+   "quantization": "4bit",
+   "context": null,
+   "prefill_tps": null,
+   "decode_tps": 13.54,
+   "ttft_ms": null,
+   "peak_gib": null,
+   "row_type": "run",
+   "source": "One-off local inference check",
+   "notes": "single completion: 17 prompt tokens, 201 completion tokens, 14.85 s generation; date not recorded",
+   "quality": null
+  },
+  {
+   "id": "r0594",
+   "date": "2026-11-30",
+   "engine": "llama-server",
+   "model": "prism-ml/Ternary-Bonsai-2.5-27B-PQ2_0-mtp.gguf",
+   "family": "Bonsai",
+   "quantization": "PQ2_0",
+   "context": 32768,
+   "prefill_tps": 462.89,
+   "decode_tps": 47.19,
+   "ttft_ms": null,
+   "peak_gib": 6.99,
+   "row_type": "run",
+   "source": "Ternary Bonsai 2.5 27B batch",
+   "notes": "GGUF MTP arm; 256-token decode; 8/8 extraction and 5/5 reasoning",
+   "quality": null
+  },
+  {
+   "id": "r0595",
+   "date": "2026-11-30",
+   "engine": "MLX",
+   "model": "prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
+   "family": "Bonsai",
+   "quantization": "2bit",
+   "context": 32768,
+   "prefill_tps": null,
+   "decode_tps": 52.71,
+   "ttft_ms": 88.0,
+   "peak_gib": 9.41,
+   "row_type": "run",
+   "source": "Ternary Bonsai 2.5 27B batch",
+   "notes": "official VL+MTP loader; 256-token decode; 0.088 s TTFT",
+   "quality": null
+  },
+  {
+   "id": "r0596",
+   "date": "2026-11-30",
+   "engine": "MLX",
+   "model": "prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit",
+   "family": "Bonsai",
+   "quantization": "2bit",
+   "context": 32768,
+   "prefill_tps": null,
+   "decode_tps": 46.51,
+   "ttft_ms": 92.0,
+   "peak_gib": 8.46,
+   "row_type": "run",
+   "source": "Ternary Bonsai 2.5 27B batch",
+   "notes": "text-only loader, no MTP; 256-token decode; 0.092 s TTFT",
+   "quality": null
+  },
+  {
+   "id": "r0597",
+   "date": "2026-10-25",
+   "engine": "Splash",
+   "model": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+   "family": "Qwen3.8",
+   "quantization": "GSQ-RCO",
+   "context": null,
+   "prefill_tps": 293.7105326471755,
+   "decode_tps": 40.069247879668964,
+   "ttft_ms": 636.906,
+   "peak_gib": null,
+   "row_type": "aggregate",
+   "source": "Long-context serving campaign",
+   "notes": "280 requests; 275 completed / 276 attempted; 100 blocked cases; full suite incomplete",
+   "quality": null
   }
  ],
  "aggregates": [
@@ -10494,6 +10579,15 @@
    "max_decode_tps": 13.1
   },
   {
+   "engine": "MLX",
+   "family": "Bonsai",
+   "quantization": "2bit",
+   "n": 2,
+   "median_decode_tps": 49.61,
+   "min_decode_tps": 46.51,
+   "max_decode_tps": 52.71
+  },
+  {
    "engine": "oMLX",
    "family": "NVIDIA",
    "quantization": "unknown",
@@ -10546,6 +10640,24 @@
    "median_decode_tps": 97.1,
    "min_decode_tps": 94.9,
    "max_decode_tps": 99.3
+  },
+  {
+   "engine": "MLX",
+   "family": "DeepSeek",
+   "quantization": "4bit",
+   "n": 1,
+   "median_decode_tps": 13.54,
+   "min_decode_tps": 13.54,
+   "max_decode_tps": 13.54
+  },
+  {
+   "engine": "llama-server",
+   "family": "Bonsai",
+   "quantization": "PQ2_0",
+   "n": 1,
+   "median_decode_tps": 47.19,
+   "min_decode_tps": 47.19,
+   "max_decode_tps": 47.19
   },
   {
    "engine": "oMLX",
