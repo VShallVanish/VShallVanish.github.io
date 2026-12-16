@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif">
+<rect width="100%" height="100%" fill="#fffdf8"/>
+<text x="40" y="38" font-size="20" font-weight="600" fill="#2b2438">Peak pair overlap after 2,400 substeps</text>
+<text x="40" y="58" font-size="12.5" fill="#6b6478">phys-sim v2 solver-budget run · 4.1667 ms substep · lower is better · 500 mm = one sphere diameter</text>
+<line x1="90.0" y1="62" x2="90.0" y2="218" stroke="#e6e0d4"/>
+<text x="90.0" y="236" font-size="11" text-anchor="middle" fill="#7a7385">0</text>
+<line x1="249.6" y1="62" x2="249.6" y2="218" stroke="#e6e0d4"/>
+<text x="249.6" y="236" font-size="11" text-anchor="middle" fill="#7a7385">100</text>
+<line x1="409.2" y1="62" x2="409.2" y2="218" stroke="#e6e0d4"/>
+<text x="409.2" y="236" font-size="11" text-anchor="middle" fill="#7a7385">200</text>
+<line x1="568.8" y1="62" x2="568.8" y2="218" stroke="#e6e0d4"/>
+<text x="568.8" y="236" font-size="11" text-anchor="middle" fill="#7a7385">300</text>
+<line x1="728.5" y1="62" x2="728.5" y2="218" stroke="#e6e0d4"/>
+<text x="728.5" y="236" font-size="11" text-anchor="middle" fill="#7a7385">400</text>
+<line x1="888.1" y1="62" x2="888.1" y2="218" stroke="#e6e0d4"/>
+<text x="888.1" y="236" font-size="11" text-anchor="middle" fill="#7a7385">500</text>
+<line x1="888.1" y1="62" x2="888.1" y2="218" stroke="#b04040" stroke-dasharray="4 3"/>
+<text x="894.1" y="58" font-size="10.5" fill="#b04040">diameter</text>
+<text x="40" y="85" font-size="13" font-weight="600" fill="#2b2438">stack8</text>
+<rect x="90" y="71" width="110.6" height="14" rx="2" fill="#8a8f98"/>
+<text x="205.6" y="82" font-size="10" fill="#4a4358">69.3</text>
+<rect x="90" y="117" width="110.6" height="14" rx="2" fill="#c9b8e8"/>
+<text x="205.6" y="128" font-size="10" fill="#4a4358">69.3</text>
+<rect x="90" y="163" width="22.3" height="14" rx="2" fill="#7fb3a5"/>
+<text x="117.3" y="174" font-size="10" fill="#4a4358">14.0</text>
+<rect x="90" y="209" width="34.2" height="14" rx="2" fill="#4f7fb5"/>
+<text x="129.2" y="220" font-size="10" fill="#4a4358">21.5</text>
+<rect x="90" y="255" width="34.3" height="14" rx="2" fill="#e0955a"/>
+<text x="129.3" y="266" font-size="10" fill="#4a4358">21.5</text>
+<rect x="90" y="301" width="22.3" height="14" rx="2" fill="#2f5f92"/>
+<text x="117.3" y="312" font-size="10" fill="#4a4358">14.0</text>
+<rect x="90" y="347" width="22.4" height="14" rx="2" fill="#b85c38"/>
+<text x="117.4" y="358" font-size="10" fill="#4a4358">14.0</text>
+<text x="40" y="407" font-size="13" font-weight="600" fill="#2b2438">stack16</text>
+<rect x="90" y="393" width="428.5" height="14" rx="2" fill="#8a8f98"/>
+<text x="523.5" y="404" font-size="10" fill="#4a4358">268.4</text>
+<rect x="90" y="439" width="429.2" height="14" rx="2" fill="#c9b8e8"/>
+<text x="524.2" y="450" font-size="10" fill="#4a4358">268.9</text>
+<rect x="90" y="485" width="112.6" height="14" rx="2" fill="#7fb3a5"/>
+<text x="207.6" y="496" font-size="10" fill="#4a4358">70.6</text>
+<rect x="90" y="531" width="401.8" height="14" rx="2" fill="#4f7fb5"/>
+<text x="496.8" y="542" font-size="10" fill="#4a4358">251.7</text>
+<rect x="90" y="577" width="401.1" height="14" rx="2" fill="#e0955a"/>
+<text x="496.1" y="588" font-size="10" fill="#4a4358">251.3</text>
+<rect x="90" y="623" width="112.6" height="14" rx="2" fill="#2f5f92"/>
+<text x="207.6" y="634" font-size="10" fill="#4a4358">70.6</text>
+<rect x="90" y="669" width="112.8" height="14" rx="2" fill="#b85c38"/>
+<text x="207.8" y="680" font-size="10" fill="#4a4358">70.7</text>
+<text x="40" y="729" font-size="13" font-weight="600" fill="#2b2438">stack32</text>
+<rect x="90" y="715" width="788.3" height="14" rx="2" fill="#8a8f98"/>
+<text x="883.3" y="726" font-size="10" fill="#4a4358">493.9</text>
+<rect x="90" y="761" width="547.6" height="14" rx="2" fill="#c9b8e8"/>
+<text x="642.6" y="772" font-size="10" fill="#4a4358">343.1</text>
+<rect x="90" y="807" width="417.8" height="14" rx="2" fill="#7fb3a5"/>
+<text x="512.8" y="818" font-size="10" fill="#4a4358">261.8</text>
+<rect x="90" y="853" width="792.9" height="14" rx="2" fill="#4f7fb5"/>
+<text x="887.9" y="864" font-size="10" fill="#4a4358">496.8</text>
+<rect x="90" y="899" width="591.2" height="14" rx="2" fill="#e0955a"/>
+<text x="686.2" y="910" font-size="10" fill="#4a4358">370.4</text>
+<rect x="90" y="945" width="489.8" height="14" rx="2" fill="#2f5f92"/>
+<text x="584.8" y="956" font-size="10" fill="#4a4358">306.9</text>
+<rect x="90" y="991" width="495.4" height="14" rx="2" fill="#b85c38"/>
+<text x="590.4" y="1002" font-size="10" fill="#4a4358">310.3</text>
+<rect x="90" y="258" width="10" height="10" rx="2" fill="#8a8f98"/><text x="105" y="267" font-size="11" fill="#4a4358">legacy</text>
+<rect x="208" y="258" width="10" height="10" rx="2" fill="#c9b8e8"/><text x="223" y="267" font-size="11" fill="#4a4358">fixed1</text>
+<rect x="326" y="258" width="10" height="10" rx="2" fill="#7fb3a5"/><text x="341" y="267" font-size="11" fill="#4a4358">fixed8</text>
+<rect x="444" y="258" width="10" height="10" rx="2" fill="#4f7fb5"/><text x="459" y="267" font-size="11" fill="#4a4358">canon32</text>
+<rect x="562" y="258" width="10" height="10" rx="2" fill="#e0955a"/><text x="577" y="267" font-size="11" fill="#4a4358">worst32</text>
+<rect x="680" y="258" width="10" height="10" rx="2" fill="#2f5f92"/><text x="695" y="267" font-size="11" fill="#4a4358">canon128</text>
+<rect x="798" y="258" width="10" height="10" rx="2" fill="#b85c38"/><text x="813" y="267" font-size="11" fill="#4a4358">worst128</text>
+<text x="40" y="528" font-size="10.5" fill="#8a8395">Data: solver-schedule.csv (42 conditions total; three stack scenes shown). Legacy = pre-change control path; fixedN = N fixed sweeps; canon/worstN = 32/128-unit budget, canonical or worst-first order.</text>
+</svg>

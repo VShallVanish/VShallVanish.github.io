@@ -395,3 +395,15 @@ img, svg, canvas { max-width: 100%; }
   font-family: var(--font-body); font-size: 12.5px; line-height: 1.55;
   padding-left: 10px; border-left: 3px solid var(--line);
 }
+
+.entry figure.chart {
+  margin: 16px 0; max-width: 62ch;
+}
+.entry figure.chart img {
+  display: block; width: 100%; height: auto;
+  border: 2px solid var(--line); background: #fffdf6;
+}
+.entry figure.chart figcaption {
+  margin-top: 6px; color: var(--ink-2);
+  font-family: var(--font-body); font-size: 12px; line-height: 1.5;
+}

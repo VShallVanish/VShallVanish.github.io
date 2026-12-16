@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benchmarks · Vansh Mattraa</title>
+<meta name="description" content="Local inference benchmark runs I collected on my laptop: serving engines, model families, quantizations, throughput, memory, and what I can honestly compare.">
+<link rel="canonical" href="https://vshallvanish.github.io/benchmarks/">
+<meta property="og:title" content="Benchmarks · Vansh Mattraa">
+<meta property="og:description" content="Local inference benchmark runs I collected on my laptop: serving engines, model families, quantizations, throughput, memory, and what I can honestly compare.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vshallvanish.github.io/benchmarks/">
+<meta name="theme-color" content="#fff8ec">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261216e">
+<style>
+  .bm-shell { max-width: 1120px; margin: 0 auto; padding: 28px 18px 80px; }
+  .bm-shell h1 { font-family: var(--font-display, Georgia, serif); font-size: clamp(34px, 6vw, 56px); line-height: 1.05; margin: 12px 0 14px; color: var(--ink, #3a2a50); }
+  .bm-lede { max-width: 70ch; font-size: 18px; line-height: 1.55; color: var(--ink-2, #5c4b70); }
+  .bm-note { max-width: 76ch; border-left: 4px solid var(--hot, #e8668d); background: var(--paper-2, #fffdf6); padding: 10px 14px; font-size: 14px; line-height: 1.55; }
+  .bm-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 22px 0 16px; }
+  .bm-controls label { display: grid; gap: 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3, #6c5b7e); }
+  .bm-controls select { font: inherit; padding: 8px 10px; min-width: 150px; border: 2px solid var(--line, #d9cdea); border-radius: 6px; background: #fffdf6; color: var(--ink, #3a2a50); }
+  .bm-count { margin-left: auto; font-size: 13px; color: var(--ink-2, #5c4b70); }
+  .bm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+  .bm-kpi { background: var(--paper-2, #fffdf6); border: 2px solid var(--line, #d9cdea); border-radius: 10px; padding: 10px 12px; }
+  .bm-kpi b { display: block; font-family: var(--font-display, Georgia, serif); font-size: 25px; color: var(--ink, #3a2a50); }
+  .bm-kpi span { display: block; margin-top: 2px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-3, #6c5b7e); }
+  .bm-chart { background: #fffdf6; border: 2px solid var(--line, #d9cdea); border-radius: 10px; padding: 12px 14px; margin: 18px 0 24px; overflow-x: auto; }
+  .bm-chart h2 { margin: 0 0 6px; font-size: 16px; }
+  .bm-chart svg { display: block; width: 100%; max-width: 760px; height: auto; min-height: 160px; }
+  .bm-table-wrap { overflow-x: auto; border: 2px solid var(--line, #d9cdea); border-radius: 10px; background: #fffdf6; }
+  table { border-collapse: collapse; width: 100%; min-width: 880px; font-size: 13px; }
+  caption { caption-side: top; text-align: left; padding: 10px 12px; color: var(--ink-2, #5c4b70); font-size: 12px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--line, #d9cdea); text-align: left; vertical-align: top; }
+  th { position: sticky; top: 0; background: var(--butter, #ffe9a8); color: var(--ink, #3a2a50); font-size: 11px; letter-spacing: .03em; text-transform: uppercase; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #fff8ec; }
+  .bm-status { margin: 18px 0; padding: 10px 12px; border: 2px solid var(--line, #d9cdea); border-radius: 8px; background: #fffdf6; }
+  .bm-raw { margin-top: 26px; font-size: 14px; }
+  @media (max-width: 640px) {
+    .bm-shell { padding-top: 18px; }
+    .bm-controls select { min-width: 130px; }
+    .bm-count { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="wordmark" href="/">Vansh Mattraa</a>
+  <nav aria-label="Pages"><a href="/">map</a> · <a href="/projects/">work</a> · <a href="/research/">lab</a></nav>
+</header>
+<main id="main" class="bm-shell">
+  <p class="tiny-note"><a href="/">← back to the map</a></p>
+  <h1>Benchmarks</h1>
+  <p class="bm-lede">I keep my local inference runs here. The table mixes different harnesses and prompt lengths, so I show the source and let you filter down to a fair comparison instead of pretending one number means everything.</p>
+  <p class="bm-note">All rows are from my laptops. Published arms and single runs are marked separately; medians use recorded run-level rows with a decode speed. Missing fields stay blank. Not every run is comparable: hidden tasks, long-context campaigns, and concurrency probes measure different things.</p>
+  <div class="bm-controls" aria-label="Benchmark filters">
+    <label>Engine<select id="bm-engine"><option value="">All engines</option></select></label>
+    <label>Model family<select id="bm-family"><option value="">All families</option></select></label>
+    <label>Quantization<select id="bm-quant"><option value="">All quantizations</option></select></label>
+    <label>Source<select id="bm-source"><option value="">All sources</option></select></label>
+    <span id="bm-count" class="bm-count" role="status" aria-live="polite"></span>
+  </div>
+  <div id="bm-kpis" class="bm-kpis"></div>
+  <section id="bm-chart" class="bm-chart" aria-label="Median decode speed by engine"></section>
+  <div id="bm-status" class="bm-status" role="status" aria-live="polite">Loading the benchmark table.</div>
+  <div id="bm-table-wrap" class="bm-table-wrap" hidden>
+    <table id="bm-table">
+      <caption id="bm-caption"></caption>
+      <thead><tr><th>Date</th><th>Model</th><th>Engine</th><th>Quant</th><th>Context</th><th>Decode tok/s</th><th>Prefill tok/s</th><th>TTFT ms</th><th>Peak GiB</th><th>Source</th><th>Type</th></tr></thead>
+      <tbody id="bm-body"></tbody>
+    </table>
+  </div>
+  <noscript><p class="bm-status">The table needs JavaScript. You can still download the <a href="/assets/data/benchmarks.json">raw benchmark JSON</a>.</p></noscript>
+  <p class="bm-raw">Raw data: <a href="/assets/data/benchmarks.json">benchmarks.json</a>. Notes and limitations are on the right of each run.</p>
+</main>
+<div class="atlas atlas--dock" data-atlas="dock" data-current="lab">
+  <canvas width="168" height="168" aria-hidden="true"></canvas>
+  <div class="atlas-labels"></div>
+</div>
+<script src="/assets/benchmarks.js?v=20261216e" defer></script>
+<script src="/assets/disk.js?v=20261216e" defer></script>
+</body>
+</html>

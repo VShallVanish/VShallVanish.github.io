@@ -193,6 +193,12 @@
     { id: "model-board", group: "lab", label: "MODEL BOARD", short: "MODELS", title: "Local model leaderboard", href: "/research/#model-board", parent: "lab",
       tint: "#9fe3cd", status: "benchmark",
       blurb: "A small scoreboard for AI models running on my laptop, with short, fair test runs instead of giant numbers." },
+    { id: "benchmarks", group: "lab", label: "BENCHMARKS", short: "TOK/S", title: "Local benchmarks", href: "/benchmarks/", parent: "lab",
+      tint: "#b7e6f5", status: "serving engines", sprite: "benchmarks",
+      blurb: "I keep the raw runs from the models I test on this laptop: engines, quantizations, speed, memory, and the cases that did not go the way I hoped." },
+    { id: "ml-experiments", group: "lab", label: "ML LAB", short: "ML", title: "ML experiments", href: "/research/#ml-experiments", parent: "lab",
+      tint: "#ffd6e2", status: "small studies", sprite: "experiments",
+      blurb: "I run small studies on local models: how quantization changes their mistakes, what survives repeated passes, and which setup I checked and found would not work." },
 
     { id: "terrain", group: "school", label: "HEIGHT MAP", short: "TERRAIN", title: "From a picture to a landscape", href: "/projects/#cs425-terrain", parent: "school",
       tint: "#9fe3cd", status: "CS 425", sprite: "terrain",
@@ -403,12 +409,20 @@
     raytracer: [
       "..KKKKK..", ".KBBBBBK.", "KBWBBBWK.", "KBWBBBBK.", "KBBBBBBK.",
       "KABBBBAK.", ".KBAABK..", "..KKKK...", "....K...."
+    ],
+    benchmarks: [
+      "..KKKKK..", ".KBBBBBK.", "KBBBBWBBK", "KBBWAAWBK", "KBBAAAAAK",
+      "KBBBBBBBK", ".KBBBBBK.", "..KBBK...", "...KK...."
+    ],
+    experiments: [
+      "KKKKKKKKK", "KAAAAAAAK", "KAABBBAAK", "KABWKWBAK", "KABWKWBAK",
+      "KAABBBAAK", "KAAAAAAAK", "KBBBBBBBK", "KKKKKKKKK"
     ]
   };
   var ART_ACCENT = {
     home: "#ffd08a", work: "#ffd08a", lab: "#9fe3cd", school: "#ffb3c7",
     ideas: "#ffd08a", notes: "#ffb3c7", about: "#ffb3c7", github: "#c9b8ff",
-    terrain: "#ffd08a", lighting: "#ffb3c7", raytracer: "#9fe3cd"
+    terrain: "#ffd08a", lighting: "#ffb3c7", raytracer: "#9fe3cd", benchmarks: "#ffd08a", experiments: "#b7e6f5"
   };
   for (var ak in ARTS) {
     for (var ar = 0; ar < ARTS[ak].length; ar++) {
