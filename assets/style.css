@@ -55,7 +55,8 @@ body.home::before { display: none; }
 a { color: var(--ink); }
 a:hover { color: var(--hot-ink); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 5px var(--butter); }
-img, svg, canvas { max-width: 100%; }
+img { max-width: 100%; height: auto; }
+svg, canvas { max-width: 100%; }
 ::selection { background: var(--pink); color: var(--ink); }
 
 .skip-link {

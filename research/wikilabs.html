@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wikilabs · V</title>
+<meta name="description" content="A local RAG tool for books and class notes that answers with source citations and stays on the machine.">
+<link rel="canonical" href="https://vshallvanish.github.io/research/wikilabs.html">
+<meta property="og:title" content="wikilabs · V">
+<meta property="og:description" content="A local RAG tool for books and class notes that answers with source citations and stays on the machine.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vshallvanish.github.io/research/wikilabs.html">
+<meta name="theme-color" content="#fff8ec">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261216i">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="wordmark" href="/" aria-label="V, home"><svg viewBox="0 0 11 9" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#3a2a50"/><rect x="3" y="0" width="1" height="1" fill="#3a2a50"/><rect x="7" y="0" width="1" height="1" fill="#3a2a50"/><rect x="8" y="0" width="1" height="1" fill="#3a2a50"/><rect x="1" y="1" width="1" height="1" fill="#3a2a50"/><rect x="2" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="1" width="1" height="1" fill="#3a2a50"/><rect x="6" y="1" width="1" height="1" fill="#3a2a50"/><rect x="7" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="1" width="1" height="1" fill="#3a2a50"/><rect x="1" y="2" width="1" height="1" fill="#3a2a50"/><rect x="2" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="2" width="1" height="1" fill="#3a2a50"/><rect x="0" y="3" width="1" height="1" fill="#3a2a50"/><rect x="1" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="3" width="1" height="1" fill="#3a2a50"/><rect x="0" y="4" width="1" height="1" fill="#3a2a50"/><rect x="1" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="4" width="1" height="1" fill="#3a2a50"/><rect x="0" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="5" width="1" height="1" fill="#3a2a50"/><rect x="0" y="6" width="1" height="1" fill="#3a2a50"/><rect x="1" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="6" width="1" height="1" fill="#3a2a50"/><rect x="0" y="7" width="1" height="1" fill="#3a2a50"/><rect x="1" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="7" width="1" height="1" fill="#3a2a50"/><rect x="0" y="8" width="1" height="1" fill="#3a2a50"/><rect x="1" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="8" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="8" width="1" height="1" fill="#3a2a50"/></svg></a>
+  <nav class="site-nav" aria-label="Pages"><a href="/projects/">work</a><a href="/research/" aria-current="page">lab</a><a href="/benchmarks/">benchmarks</a><a href="/ideas/">ideas</a><a href="/writing/">notes</a><a href="/about/">about</a></nav>
+</header>
+<main class="page" id="main">
+<section class="window">
+  <div class="window__bar"><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">lab / wikilabs</span><span class="window__meta">V</span></div>
+  <div class="window__body">
+
+<h1 class="page-title" id="page-title">wikilabs</h1>
+<p class="lede">A local RAG tool for books (EPUB) and study materials (PDF/notes). It reads the pages, answers questions with source citations, and stays on the machine.</p>
+
+<p class="plain-first"><strong>Plain terms.</strong> Retrieval-augmented generation means the tool searches your own files first, then asks a local model to answer using only what it found. Citations point back to the passage that supported the answer.</p>
+
+<div class="section-head" id="pipeline"><h2>Pipeline</h2><span class="stamp">ingest to answer</span></div>
+
+<svg viewBox="0 0 740 160" role="img" aria-label="wikilabs pipeline: ingest EPUB/PDF, parse with ebooklib and PyMuPDF, chunk with Chonkie, index in LanceDB, retrieve with LlamaIndex, answer with source spans via oMLX" style="width:100%;height:auto;max-width:740px">
+<title>wikilabs pipeline: ingest -&gt; parse -&gt; chunk -&gt; index -&gt; retrieve -&gt; answer with source spans</title>
+<style>.box{fill:none;stroke:var(--ink);stroke-width:1.5}.lbl{fill:var(--ink);font-family:ui-monospace,monospace;font-size:11px;font-weight:600}.sub{fill:var(--ink);font-family:ui-monospace,monospace;font-size:9px;opacity:.75}.ln{stroke:var(--ink);stroke-width:1.5;fill:none}</style>
+<rect class="box" x="10" y="34" width="104" height="76" rx="6"/><rect class="box" x="132" y="34" width="104" height="76" rx="6"/><rect class="box" x="254" y="34" width="104" height="76" rx="6"/><rect class="box" x="376" y="34" width="104" height="76" rx="6"/><rect class="box" x="498" y="34" width="104" height="76" rx="6"/><rect class="box" x="620" y="34" width="110" height="76" rx="6"/>
+<text class="lbl" x="62" y="66" text-anchor="middle">ingest</text><text class="sub" x="62" y="84" text-anchor="middle">EPUB / PDF</text>
+<text class="lbl" x="184" y="66" text-anchor="middle">parse</text><text class="sub" x="184" y="84" text-anchor="middle">ebooklib, PyMuPDF</text>
+<text class="lbl" x="306" y="66" text-anchor="middle">chunk</text><text class="sub" x="306" y="84" text-anchor="middle">Chonkie</text>
+<text class="lbl" x="428" y="66" text-anchor="middle">index</text><text class="sub" x="428" y="84" text-anchor="middle">LanceDB</text>
+<text class="lbl" x="550" y="66" text-anchor="middle">retrieve</text><text class="sub" x="550" y="84" text-anchor="middle">LlamaIndex</text>
+<text class="lbl" x="675" y="60" text-anchor="middle">answer</text><text class="sub" x="675" y="76" text-anchor="middle">oMLX local model</text><text class="sub" x="675" y="90" text-anchor="middle">+ source spans</text>
+<line class="ln" x1="114" y1="72" x2="128" y2="72" marker-end="url(#a)"/><line class="ln" x1="236" y1="72" x2="250" y2="72" marker-end="url(#a)"/><line class="ln" x1="358" y1="72" x2="372" y2="72" marker-end="url(#a)"/><line class="ln" x1="480" y1="72" x2="494" y2="72" marker-end="url(#a)"/><line class="ln" x1="602" y1="72" x2="616" y2="72" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--ink)"/></marker></defs>
+</svg>
+
+<p>Documents enter as EPUB or PDF files and are parsed with <code>ebooklib</code> and <code>PyMuPDF</code>. <code>Chonkie</code> performs semantic-aware chunking, and chunks are stored in a file-based <code>LanceDB</code> index with metadata filtering. At query time, <code>LlamaIndex</code> retrieves matching passages with citation tracking, and a local <code>oMLX</code> model (OpenAI-compatible API, MLX-native) generates the answer with source spans.</p>
+<p>Two libraries share one codebase: <code>webnovel</code> (series, character, and spoiler awareness for creative exploration) and <code>studies</code> (course-aware filtering and syllabus tracking for fact-retrieval).</p>
+
+<div class="section-head" id="cli"><h2>CLI</h2><span class="stamp">from README</span></div>
+
+<pre><code># Install dependencies (requires uv)
+uv sync
+
+# Start oMLX (ensure it's running on localhost)
+omlx start  # or: omlx serve --model &lt;gguf-path&gt;
+
+# Ingest a book
+wikilabs ingest path/to/book.epub --library webnovel
+
+# Query it
+wikilabs query "who is the main character?" --library webnovel
+
+# List libraries
+wikilabs list-libraries</code></pre>
+
+<div class="section-head" id="status"><h2>Status</h2><span class="stamp">parked / review</span></div>
+
+<p>The repository README explicitly marks this project as <strong>marked for decomposition / lifecycle review</strong>, and the lab page lists it as parked while the split is decided. It is not finished or production-ready. Keeping two distinct libraries (<code>webnovel</code> and <code>studies</code>) under one codebase is the coupling that prompted the decomposition review.</p>
+
+<div class="section-head" id="local"><h2>What stays local</h2><span class="stamp">on-machine</span></div>
+
+<ul>
+  <li>Source books (EPUB) and study materials (PDF/notes) stay on disk.</li>
+  <li>The <code>LanceDB</code> vector index and metadata live as local files under <code>data/</code>.</li>
+  <li>Embeddings and LLM chat run locally through <code>oMLX</code> on <code>localhost</code> rather than a hosted API.</li>
+</ul>
+
+<div class="section-head" id="limits"><h2>Limits &amp; failure notes</h2><span class="stamp">constraints</span></div>
+
+<ul>
+  <li>Requires macOS Apple Silicon (<code>arm64</code>), a running local <code>oMLX</code> server, and Python 3.12+ managed by <code>uv</code>.</li>
+  <li>Answer quality and citation accuracy depend on parser extraction, Chonkie chunk boundaries, and LlamaIndex retrieval, not on the local model alone.</li>
+  <li>Single-codebase coupling between <code>webnovel</code> and <code>studies</code> is unresolved pending decomposition.</li>
+  <li>No benchmark numbers or usage statistics are claimed here; none exist in the repository.</li>
+</ul>
+
+<div class="callout">
+  <p>The tool, pipeline code, and README live in the repository.</p>
+  <a href="https://github.com/VShallVanish/wikilabs" rel="noopener">github.com/VShallVanish/wikilabs</a>
+</div>
+<p class="tiny-note">Related: <a href="/research/">the lab page</a>. Or go back to the <a href="/">map</a>.</p>
+
+  </div>
+</section>
+</main>
+<div class="atlas atlas--dock" data-atlas="dock" data-current="lab">
+  <canvas width="168" height="168" aria-hidden="true"></canvas>
+  <div class="atlas-labels"></div>
+</div>
+<script src="/assets/disk.js?v=20261216i" defer></script>
+<script src="/assets/easter.js?v=20261216i"></script>
+</body>
+</html>

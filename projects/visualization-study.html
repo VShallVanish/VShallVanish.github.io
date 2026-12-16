@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perception study · V</title>
+<meta name="description" content="A CS 526 (spring 2026) graphical perception study across eight chart encodings, 21 participants, and 80 trials each.">
+<link rel="canonical" href="https://vshallvanish.github.io/projects/visualization-study.html">
+<meta property="og:title" content="Perception study · V">
+<meta property="og:description" content="CS 526 (spring 2026) graphical perception study: eight encodings, 21 participants, 80 trials each, and aggregate charts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vshallvanish.github.io/projects/visualization-study.html">
+<meta name="theme-color" content="#fff8ec">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261216i">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="wordmark" href="/" aria-label="V, home"><svg viewBox="0 0 11 9" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#3a2a50"/><rect x="3" y="0" width="1" height="1" fill="#3a2a50"/><rect x="7" y="0" width="1" height="1" fill="#3a2a50"/><rect x="8" y="0" width="1" height="1" fill="#3a2a50"/><rect x="1" y="1" width="1" height="1" fill="#3a2a50"/><rect x="2" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="1" width="1" height="1" fill="#3a2a50"/><rect x="6" y="1" width="1" height="1" fill="#3a2a50"/><rect x="7" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="1" width="1" height="1" fill="#3a2a50"/><rect x="1" y="2" width="1" height="1" fill="#3a2a50"/><rect x="2" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="2" width="1" height="1" fill="#3a2a50"/><rect x="0" y="3" width="1" height="1" fill="#3a2a50"/><rect x="1" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="3" width="1" height="1" fill="#3a2a50"/><rect x="0" y="4" width="1" height="1" fill="#3a2a50"/><rect x="1" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="4" width="1" height="1" fill="#3a2a50"/><rect x="4" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="4" width="1" height="1" fill="#3a2a50"/><rect x="8" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="4" width="1" height="1" fill="#3a2a50"/><rect x="0" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="5" width="1" height="1" fill="#ffb3c7"/><rect x="3" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="5" width="1" height="1" fill="#ffb3c7"/><rect x="9" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="6" width="1" height="1" fill="#3a2a50"/><rect x="2" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="6" width="1" height="1" fill="#3a2a50"/><rect x="2" y="7" width="1" height="1" fill="#3a2a50"/><rect x="3" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="7" width="1" height="1" fill="#3a2a50"/><rect x="3" y="8" width="1" height="1" fill="#3a2a50"/><rect x="4" y="8" width="1" height="1" fill="#3a2a50"/><rect x="5" y="8" width="1" height="1" fill="#3a2a50"/><rect x="6" y="8" width="1" height="1" fill="#3a2a50"/><rect x="7" y="8" width="1" height="1" fill="#3a2a50"/></svg><span>V</span></a>
+  <nav class="site-nav" aria-label="Pages"><a href="/projects/" aria-current="page">work</a><a href="/research/">lab</a><a href="/benchmarks/">benchmarks</a><a href="/ideas/">ideas</a><a href="/writing/">notes</a><a href="/about/">about</a></nav>
+</header>
+<main class="page" id="main">
+<section class="window">
+  <div class="window__bar"><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">work / perception study</span><span class="window__meta">V</span></div>
+  <div class="window__body">
+
+<h1 class="page-title" id="page-title">Perception study</h1>
+<p class="lede">A CS 526 (spring 2026) graphical perception study where participants judged the ratio between two highlighted elements across eight chart encodings.</p>
+
+<p class="plain-first"><strong>Plain terms.</strong> A chart encoding maps numbers into visual channels such as length, angle, area, or depth. On each trial, participants saw five elements with two highlighted targets and estimated the smaller target as a percentage of the larger one.</p>
+
+<div class="section-head" id="method"><h2>Method</h2><span class="stamp">CS 526 · spring 2026</span></div>
+
+<p>The stimulus generator <code><a href="https://github.com/VShallVanish/Visualization-Study-1/blob/main/generate_data.py" rel="noopener">generate_data.py</a></code> defines eight chart types—four classic 2D encodings (<code>baseline_bar</code>, <code>stacked_bar</code>, <code>pie_chart</code>, <code>treemap</code>) and four spatial or pseudo-3D encodings (<code>pseudo_3d_bar</code>, <code>tilted_pie</code>, <code>z_depth_scatter</code>, <code>surface_topo</code>). Each block contains 10 trials covering target ratios from 14% to 86%, with 5 elements per item (2 targets and 3 distractors in shuffled order).</p>
+
+<p>Participants completed the trials in a D3 web app, producing 1,680 trial rows in <code>results.csv</code> (21 participants × 80 trials each), recording chart type, true ratio, judged ratio, and response time in milliseconds. <code><a href="https://github.com/VShallVanish/Visualization-Study-1/blob/main/analyze_results.py" rel="noopener">analyze_results.py</a></code> computes Cleveland &amp; McGill log absolute error and writes <code><a href="https://github.com/VShallVanish/Visualization-Study-1/blob/main/results.json" rel="noopener">results.json</a></code> with per-chart means and 95% confidence intervals, which feed the aggregate charts below.</p>
+
+<div class="section-head" id="pipeline"><h2>Pipeline</h2><span class="stamp">stimuli to charts</span></div>
+
+<svg viewBox="0 0 860 120" role="img" aria-label="Study pipeline: generate_data.py to web trials to results.csv to analyze_results.py to results.json to charts" style="width:100%;height:auto;max-width:860px">
+  <title>CS 526 study pipeline: generate_data.py to web trials to results.csv to analyze_results.py to results.json to charts</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--ink)"/>
+    </marker>
+  </defs>
+  <style>
+    .pipe-box{fill:none;stroke:var(--ink);stroke-width:1.5}
+    .pipe-lbl{fill:var(--ink);font-family:ui-monospace,monospace;font-size:11px}
+    .pipe-sub{fill:var(--ink);opacity:0.7;font-family:ui-monospace,monospace;font-size:9.5px}
+    .pipe-ln{stroke:var(--ink);stroke-width:1.5;fill:none}
+  </style>
+  <rect class="pipe-box" x="10" y="26" width="134" height="64" rx="6"/>
+  <text class="pipe-lbl" x="77" y="54" text-anchor="middle">generate_data.py</text>
+  <text class="pipe-sub" x="77" y="72" text-anchor="middle">8 charts · 10 ratios</text>
+  <line class="pipe-ln" x1="144" y1="58" x2="162" y2="58" marker-end="url(#arrow)"/>
+
+  <rect class="pipe-box" x="166" y="26" width="114" height="64" rx="6"/>
+  <text class="pipe-lbl" x="223" y="54" text-anchor="middle">web trials</text>
+  <text class="pipe-sub" x="223" y="72" text-anchor="middle">80 trials / person</text>
+  <line class="pipe-ln" x1="280" y1="58" x2="298" y2="58" marker-end="url(#arrow)"/>
+
+  <rect class="pipe-box" x="302" y="26" width="114" height="64" rx="6"/>
+  <text class="pipe-lbl" x="359" y="54" text-anchor="middle">results.csv</text>
+  <text class="pipe-sub" x="359" y="72" text-anchor="middle">1,680 rows</text>
+  <line class="pipe-ln" x1="416" y1="58" x2="434" y2="58" marker-end="url(#arrow)"/>
+
+  <rect class="pipe-box" x="438" y="26" width="144" height="64" rx="6"/>
+  <text class="pipe-lbl" x="510" y="54" text-anchor="middle">analyze_results.py</text>
+  <text class="pipe-sub" x="510" y="72" text-anchor="middle">log error · N=21</text>
+  <line class="pipe-ln" x1="582" y1="58" x2="600" y2="58" marker-end="url(#arrow)"/>
+
+  <rect class="pipe-box" x="604" y="26" width="118" height="64" rx="6"/>
+  <text class="pipe-lbl" x="663" y="54" text-anchor="middle">results.json</text>
+  <text class="pipe-sub" x="663" y="72" text-anchor="middle">8 means &amp; 95% CIs</text>
+  <line class="pipe-ln" x1="722" y1="58" x2="740" y2="58" marker-end="url(#arrow)"/>
+
+  <rect class="pipe-box" x="744" y="26" width="106" height="64" rx="6"/>
+  <text class="pipe-lbl" x="797" y="54" text-anchor="middle">charts</text>
+  <text class="pipe-sub" x="797" y="72" text-anchor="middle">aggregate plots</text>
+</svg>
+
+<div class="section-head" id="charts"><h2>Aggregate charts</h2><span class="stamp">aggregate only</span></div>
+
+<figure class="chart"><img src="/assets/img/study-stimuli.png" width="4200" height="2100" alt="Stimulus items for the eight chart encodings used in the CS 526 perception study." loading="lazy"><figcaption>Study stimuli showing the eight chart encodings presented in the web trials.</figcaption></figure>
+<figure class="chart"><img src="/assets/img/study-accuracy-hierarchy.png" width="900" height="500" alt="Aggregate accuracy hierarchy chart across the eight chart encodings from the CS 526 study." loading="lazy"><figcaption>Aggregate accuracy summary across the eight chart encodings.</figcaption></figure>
+<figure class="chart"><img src="/assets/img/study-error-variance.png" width="900" height="500" alt="Aggregate error variance chart across the eight chart encodings from the CS 526 study." loading="lazy"><figcaption>Aggregate error variance across the eight chart encodings.</figcaption></figure>
+<figure class="chart"><img src="/assets/img/study-efficiency-frontier.png" width="900" height="700" alt="Aggregate efficiency frontier chart plotting error against response time across chart encodings." loading="lazy"><figcaption>Aggregate efficiency frontier comparing judgment error and response time.</figcaption></figure>
+<figure class="chart"><img src="/assets/img/study-small-multiples.png" width="1120" height="560" alt="Aggregate small-multiples chart with one panel per chart encoding from the CS 526 study." loading="lazy"><figcaption>Aggregate small-multiples view with one panel per chart encoding.</figcaption></figure>
+<figure class="chart"><img src="/assets/img/study-under-vs-over.png" width="900" height="500" alt="Aggregate chart comparing under-estimates and over-estimates by chart encoding." loading="lazy"><figcaption>Aggregate comparison of under-estimation and over-estimation by chart encoding.</figcaption></figure>
+<figure class="chart"><img src="/assets/img/study-reliability.png" width="3000" height="1500" alt="Aggregate reliability summary across participants from the CS 526 study." loading="lazy"><figcaption>Aggregate reliability summary across the 21 participants.</figcaption></figure>
+
+<div class="section-head" id="limits"><h2>Limits</h2><span class="stamp">scope of this study</span></div>
+
+<p>This is a single course study with a small sample (21 participants, 80 trials each, 8 encodings), and only aggregate charts are shown here. In <code>analyze_results.py</code>, per-chart mean error is reported with a 95% confidence interval computed using the participant count (<code>N = 21</code>) as <code>N</code>. Because of that calculation and the small single-study sample, the intervals are descriptive for this study rather than formal population inference.</p>
+
+<div class="callout">
+  <p>The interactive version of the study lives at <a href="https://vshallvanish.github.io/Visualization-Study-1/" rel="noopener">vshallvanish.github.io/Visualization-Study-1/</a>, and the source repository is at <a href="https://github.com/VShallVanish/Visualization-Study-1" rel="noopener">github.com/VShallVanish/Visualization-Study-1</a>.</p>
+  <a href="https://vshallvanish.github.io/Visualization-Study-1/" rel="noopener">open the interactive study</a>
+</div>
+<p class="tiny-note">Source: <a href="https://github.com/VShallVanish/Visualization-Study-1" rel="noopener">github.com/VShallVanish/Visualization-Study-1</a>. Or go back to the <a href="/">map</a>.</p>
+
+
+  </div>
+</section>
+</main>
+<div class="atlas atlas--dock" data-atlas="dock" data-current="work">
+  <canvas width="168" height="168" aria-hidden="true"></canvas>
+  <div class="atlas-labels"></div>
+</div>
+<script src="/assets/disk.js?v=20261216i" defer></script>
+<script src="/assets/easter.js?v=20261216i"></script>
+</body>
+</html>

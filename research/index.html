@@ -63,7 +63,7 @@
   <p>I also ran the same prompts through 4-bit, 8-bit, calibrated 8-bit, and fp16 builds to see whether quantization changed the answers. On two deliberately broken inputs, all three quantized omni-model builds gave the identical wrong answer, so I treated that as a base-model prior, not a quantization artifact. On prompts with a right answer, the quantizations tied at 14/26 and 18/18.</p>
   <p>For a structured extraction test, the best 4-bit model I tried reached precision 0.65 on 11 synthetic records, against 0.573 and 0.55 for the other two. End to end through a retain, recall, and reflect path over eight cases, they scored 6/8, 4/8, and 2/8. A model that looks good on a general leaderboard can still be wrong for a specific job.</p>
   <p>I checked whether the fast local server could load a LoRA adapter. It cannot: there is no general PEFT loader, only a per-process loop adapter, so I did not register a fine-tuning arm and I am not claiming a trained adapter.</p>
-  <p>For my CS 594 final project, I timed repeated passes directly: apply one 2048 by 2048 fp16 matrix r times in sequence, versus the same FLOPs as one batched multiply. At r=32 the dependent chain was 5.99x slower at batch 1, 6.87x at batch 8, and 3.65x at batch 32; utilization went from 0.6% to 17.3%. A pre-registered A100 prediction exists, but I have not run it yet.</p>
+  <p>For my CS 594 final project, I timed repeated passes directly: apply one 2048 by 2048 fp16 matrix r times in sequence, versus the same FLOPs as one batched multiply. The pilot kept for provenance as v2 was a single M5 Pro MLX run: 5.99x slower at batch 1 and r=32, with its batch-32 cell retracted after repeat runs; the current MLX aggregate is 3.05x across five repetitions. The v3 deck reports a Tesla T4 endpoint instead: 4.97x at batch 1 and 1.10x at batch 32. A pre-registered A100 prediction exists, but I have not run it.</p>
   <p class="entry__note">All of these are local, small-sample studies. Method and negative results stay next to the positive ones.</p>
 </article>
 
@@ -72,6 +72,9 @@
   <a href="/ideas/">peek inside</a>
 </div>
 <p class="tiny-note">Or go back to the <a href="/">map</a>.</p>
+
+<div class="section-head" id="linked-pages"><h2>Linked pages</h2><span class="stamp">new</span></div>
+<p>One more tool is documented in full: <a href="/research/wikilabs.html">wikilabs</a>, the local RAG tool. The probabilistic physics note is <a href="/research/probabilistic-physics-engines.html">here</a>.</p>
 
   </div>
 </section>
