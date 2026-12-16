@@ -108,8 +108,8 @@
     if (isTyping(event.target)) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (event.key.length !== 1) return;
-    typedBuffer = (typedBuffer + event.key.toLowerCase()).slice(-6);
-    if (typedBuffer === "aura" || typedBuffer === "cooked" || typedBuffer === "letcook") {
+    typedBuffer = (typedBuffer + event.key.toLowerCase()).slice(-7);
+    if (/(aura|cooked|letcook)$/.test(typedBuffer)) {
       typedBuffer = "";
       setVibe(true, "keyword");
     }
@@ -211,6 +211,6 @@
   console.log(
     "%ccaught in 4k inspecting the DOM",
     "font: 700 12px ui-monospace, monospace",
-    ": no framework, no build step, just vibes and Möbius transforms. Try the egg hints button, or the old tricks: ↑↑↓↓←→←→BA, type aura or cooked, click the stamp five times, or click the center of the disk five times."
+    ": no framework, no build step, just vibes and Möbius transforms. Try the egg hints button, or the old tricks: ↑↑↓↓←→←→BA, type aura, cooked, or letcook, click the stamp five times, or click the center of the disk five times."
   );
 })();
