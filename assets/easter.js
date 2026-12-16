@@ -133,6 +133,23 @@
     }
   }, true);
 
+  var diskCount = 0;
+  var heroCanvas = document.querySelector(".atlas--hero canvas");
+  if (heroCanvas) {
+    heroCanvas.addEventListener("click", function (event) {
+      var rect = heroCanvas.getBoundingClientRect();
+      var dx = event.clientX - (rect.left + rect.width / 2);
+      var dy = event.clientY - (rect.top + rect.height / 2);
+      if (dx * dx + dy * dy > 90 * 90) return;
+      diskCount++;
+      if (diskCount >= 5) {
+        diskCount = 0;
+        setVibe(true, "disk");
+        showToast("bro really clicked the heptagon 5 times", 3200);
+      }
+    });
+  }
+
   var quip = document.querySelector("[data-404-quip]");
   if (quip) {
     var quipIndex = 0;
@@ -145,6 +162,6 @@
   console.log(
     "%ccaught in 4k inspecting the DOM",
     "font: 700 12px ui-monospace, monospace",
-    ": no framework, no build step, just vibes and Möbius transforms. Try ↑↑↓↓←→←→BA, type aura or cooked, or click the stamp five times."
+    ": no framework, no build step, just vibes and Möbius transforms. Try ↑↑↓↓←→←→BA, type aura or cooked, click the stamp five times, or click the center of the disk five times."
   );
 })();
