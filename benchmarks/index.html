@@ -56,6 +56,7 @@
   <h1>Benchmarks</h1>
   <p class="bm-lede">I keep my local inference runs here. The table mixes different harnesses and prompt lengths, so I show the source and let you filter down to a fair comparison instead of pretending one number means everything.</p>
   <p class="bm-note">All rows are from my laptops. Published arms and single runs are marked separately; medians use recorded run-level rows with a decode speed. Missing fields stay blank. Not every run is comparable: hidden tasks, long-context campaigns, and concurrency probes measure different things.</p>
+  <p class="bm-note">Data limits: one survey arm has two identical rows, which I kept rather than drop a measurement, so that arm is slightly overrepresented; one one-off run has no recorded date; and twelve rows say Unstated because the source did not record an engine. Bonsai numbers come from a status file and the FlashNext number is a campaign rollup.</p>
   <div class="bm-controls" aria-label="Benchmark filters">
     <label>Engine<select id="bm-engine"><option value="">All engines</option></select></label>
     <label>Model family<select id="bm-family"><option value="">All families</option></select></label>
@@ -74,7 +75,7 @@
     </table>
   </div>
   <noscript><p class="bm-status">The table needs JavaScript. You can still download the <a href="/assets/data/benchmarks.json">raw benchmark JSON</a>.</p></noscript>
-  <p class="bm-raw">Raw data: <a href="/assets/data/benchmarks.json">benchmarks.json</a>. Notes and limitations are on the right of each run.</p>
+  <p class="bm-raw">Raw data: <a href="/assets/data/benchmarks.json">benchmarks.json</a>. The two notes above list the data limits; the Source and Type columns keep published arms and single runs distinguishable.</p>
 </main>
 <div class="atlas atlas--dock" data-atlas="dock" data-current="lab">
   <canvas width="168" height="168" aria-hidden="true"></canvas>
