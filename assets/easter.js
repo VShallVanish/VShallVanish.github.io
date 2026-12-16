@@ -159,9 +159,52 @@
     });
   }
 
+  var eggButton = null;
+  var eggPanel = null;
+
+  function ensureEggHints() {
+    if (eggButton) return;
+    eggButton = document.createElement("button");
+    eggButton.type = "button";
+    eggButton.className = "egg-hint-toggle";
+    eggButton.textContent = "egg hints";
+    eggButton.setAttribute("aria-expanded", "false");
+    eggButton.setAttribute("aria-controls", "egg-hints-panel");
+    eggButton.addEventListener("click", function () {
+      if (!eggPanel) return;
+      var open = eggPanel.hidden;
+      eggPanel.hidden = !open;
+      eggButton.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    eggPanel = document.createElement("div");
+    eggPanel.id = "egg-hints-panel";
+    eggPanel.className = "egg-hints";
+    eggPanel.hidden = true;
+    eggPanel.setAttribute("role", "region");
+    eggPanel.setAttribute("aria-label", "Easter egg hints");
+    eggPanel.innerHTML =
+      "<p><strong>Keyboard:</strong> ↑↑↓↓←→←→BA</p>" +
+      "<p><strong>Type:</strong> aura, cooked, or letcook</p>" +
+      "<p><strong>Clicks:</strong> the window stamp or the map center, five times</p>" +
+      "<p><strong>URL:</strong> /?vibe=1, #aura, or #cooked</p>" +
+      "<p><strong>Missing page:</strong> the quip cycles</p>";
+    document.body.appendChild(eggPanel);
+    document.body.appendChild(eggButton);
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (!eggPanel || eggPanel.hidden) return;
+    if (isTyping(event.target)) return;
+    if (event.key === "Escape") {
+      eggPanel.hidden = true;
+      if (eggButton) eggButton.setAttribute("aria-expanded", "false");
+    }
+  });
+
   console.log(
     "%ccaught in 4k inspecting the DOM",
     "font: 700 12px ui-monospace, monospace",
-    ": no framework, no build step, just vibes and Möbius transforms. Try ↑↑↓↓←→←→BA, type aura or cooked, click the stamp five times, or click the center of the disk five times."
+    ": no framework, no build step, just vibes and Möbius transforms. Try the egg hints button, or the old tricks: ↑↑↓↓←→←→BA, type aura or cooked, click the stamp five times, or click the center of the disk five times."
   );
 })();

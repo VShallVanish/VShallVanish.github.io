@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://vshallvanish.github.io/projects/">
 <meta name="theme-color" content="#fff8ec">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261216f">
+<link rel="stylesheet" href="/assets/style.css?v=20261216g">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -98,27 +98,40 @@
   <div class="entry__top"><h3 class="entry__title">Per-fragment Phong lighting <span class="tag">CS 425 · fall 2025</span></h3></div>
   <p class="entry__lead">I added a sun and a spotlight to that landscape, then worked out how bright every pixel should be. That is what makes hills look round instead of flat.</p>
   <p>I extended the terrain with computed surface normals and per-fragment Phong lighting, using a directional light and a spot light in GLSL ES 3.00.</p>
+
+<p class="plain-first"><strong>Plain terms.</strong> Per-fragment lighting calculates shading at each pixel instead of once per vertex, which gives smoother highlights and more convincing rounded forms.</p>
+
+<p class="entry__note"><a href="https://doi.org/10.1145/360825.360839">Phong, Illumination for computer generated pictures, 1975</a>.</p>
 </article>
 
 <article class="entry" id="cs425-raytracer" data-tone="school">
   <div class="entry__top"><h3 class="entry__title">Recursive ray tracer with shadows and reflections <span class="tag">CS 425 · fall 2025</span></h3></div>
   <p class="entry__lead">I wrote a small program that pretends to shoot light from the camera. The light bounces off spheres and a floor, which gives real shadows and reflections.</p>
   <p>A separately written JavaScript and Canvas ray tracer for spheres and planes, with hard shadows, diffuse and specular lighting, and recursive reflections.</p>
+
+<p class="plain-first"><strong>Plain terms.</strong> A ray tracer follows rays from the camera into the scene. When a ray hits a surface, it shoots secondary rays for shadows and reflections, repeating that process to build the image.</p>
+
+<p class="entry__note"><a href="https://doi.org/10.1145/358876.358882">Whitted, An improved illumination model for shaded display, 1980</a>.</p>
 </article>
 
 
 <article class="entry" id="accelerator" data-tone="school">
   <div class="entry__top"><h3 class="entry__title">GPU repetition experiment <span class="tag">CS 594 · fall 2026</span></h3></div>
   <p class="entry__lead">I did this as my final project for CS 594 (Advanced Accelerator Programming), fall 2026, on my own.</p>
+
+<p class="plain-first"><strong>Plain terms.</strong> The experiment compares many small dependent operations against one batched operation with the same total work, to see whether the GPU stays busy or stalls between launches.</p>
   <p>I tested when asking a GPU to repeat the same weights over and over stops being faster. The short version: fewer kernel launches and more dependent steps do not always point the same way.</p>
 </article>
 
 <article class="entry" id="perception" data-tone="school">
   <div class="entry__top"><h3 class="entry__title">Graphical perception study <span class="tag">CS 526 · spring 2026</span></h3></div>
   <p class="entry__lead">A study where people looked at tilted charts and compared highlighted numbers. It asks which chart shapes are easiest for the eye to read.</p>
+
+<p class="plain-first"><strong>Plain terms.</strong> Chart encodings are different ways of mapping data into position, length, angle, or color. The study measures how quickly and accurately people read highlighted values from each.</p>
   <div class="entry__links"><a href="https://vshallvanish.github.io/Visualization-Study-1/" rel="noopener">open the study</a></div>
 
   <p class="entry__note">I ran this as Project 1 in CS 526 (Computer Graphics II), spring 2026, on my own. It collected 21 participants and 80 trials each across eight chart encodings.</p>
+  <p class="entry__note"><a href="https://doi.org/10.1080/01621459.1984.10478080">Cleveland &amp; McGill, Graphical perception and graphical methods, 1984</a>.</p>
   <figure class="chart"><img src="/assets/img/study-accuracy-hierarchy.png" alt="Aggregate chart of mean error by chart type from my CS 526 perception study." loading="lazy"><figcaption>From my CS 526 study, 21 participants and 80 trials each. Mean error by chart type; bars are easiest to judge and z-depth scatter the hardest.</figcaption></figure>
   <figure class="chart"><img src="/assets/img/study-error-variance.png" alt="Aggregate chart of error variance around each chart type's mean from the CS 526 study." loading="lazy"><figcaption>From the same study: how spread out the judgments were around each chart type's average error.</figcaption></figure>
   <figure class="chart"><img src="/assets/img/study-efficiency-frontier.png" alt="Aggregate chart of error against reading time for chart types from the CS 526 study." loading="lazy"><figcaption>From the same study: error against reading time. Aggregate charts only; no participant data.</figcaption></figure></article>
@@ -142,8 +155,8 @@
   <p class="entry__note">Only the course README survived locally, so I am keeping this entry short.</p></article>
 
 <article class="entry" id="sig-vr" data-tone="work">
-  <div class="entry__top"><h3 class="entry__title">SIG-VR <span class="tag">ongoing</span></h3></div>
-  <p class="entry__lead">Founded the ACM @ UIC Special Interest Group in VR and still lead a Unity / Meta Building Blocks spell-casting project.</p>
+  <div class="entry__top"><h3 class="entry__title">SIG-VR <span class="tag">acm @ uic</span></h3></div>
+  <p class="entry__lead">Founded the ACM @ UIC Special Interest Group in VR and helped lead a Unity / Meta Building Blocks spell-casting project.</p>
   <p>I organized weekly study meetings and technical talks, and hosted a UIUC guest lecturer with MIT RealityHack experience.</p>
 </article>
 
@@ -161,7 +174,7 @@
   <canvas width="168" height="168" aria-hidden="true"></canvas>
   <div class="atlas-labels"></div>
 </div>
-<script src="/assets/disk.js?v=20261216f" defer></script>
-<script src="/assets/easter.js?v=20261216f"></script>
+<script src="/assets/disk.js?v=20261216g" defer></script>
+<script src="/assets/easter.js?v=20261216g"></script>
 </body>
 </html>

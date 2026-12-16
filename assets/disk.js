@@ -182,8 +182,8 @@
       blurb: "This page is a map drawn inside a Poincare disk, a circle that behaves like a strange curved world. Every tile is clickable, and I drew the pixel art myself." },
 
     { id: "sig-vr", group: "work", label: "SIG-VR", short: "SIG", title: "SIG-VR", href: "/projects/#sig-vr", parent: "work",
-      tint: "#ffb3c7", status: "ongoing",
-      blurb: "ACM @ UIC VR special interest group; ongoing." },
+      tint: "#ffb3c7", status: "acm @ uic",
+      blurb: "ACM @ UIC VR special interest group; helped found it." },
 
     { id: "probe", group: "lab", label: "PROB. NOTE", short: "PROB", title: "When a program should say 'maybe'", href: "/research/probabilistic-physics-engines.html", parent: "lab",
       tint: "#c9b8ff", status: "note",
@@ -270,7 +270,7 @@
 
     { id: "now", group: "about", label: "NOW", title: "What I'm up to", href: "/about/#now", parent: "about",
       tint: "#f3e2a0", status: "current",
-      blurb: "Right now I am working on my physics engine, my classes, and getting large AI models to run well on my laptop." }
+      blurb: "Right now I am working on my physics engine and getting large AI models to run well on my laptop." }
   ];
 
   function inPoly(p, verts) {
