@@ -71,6 +71,14 @@
   <p>Could an Unreal cluster pass frames between nodes without copying them first? It sounds possible. I haven't checked.</p>
 </article>
 
+<article class="entry" id="game-pilot" data-tone="ideas">
+  <div class="entry__top"><h3 class="entry__title">A pilot that can play anything <span class="tag">sketch</span></h3></div>
+  <p class="entry__lead">A local model that watches a game through whatever surfaces it can reach and decides what to press next.</p>
+  <p>The idea is a harness, not a character. The pilot gets frames, memory, or screen state from an emulator, a desktop game, or a remote-play stream. It picks a small set of actions, the harness sends them, and the loop repeats.</p>
+  <p>That means one adapter surface per platform: headless emulator memory and frames, desktop window capture plus input injection, or a stream plus controller packets. The model stays the same; the adapter changes. The hard part is making the feedback clean enough that a decision means something.</p>
+  <div class="entry__links"><a href="/research/">the lab side</a></div>
+</article>
+
 <div class="callout">
   <p>The things I've actually finished are over in work.</p>
   <a href="/projects/">open the work drawer</a>

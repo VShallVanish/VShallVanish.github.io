@@ -130,7 +130,7 @@
 
   /* -------- the map: one node per tile -------- */
   var NODES = [
-    { id: "home", kind: "start", group: "home", label: "HOME", title: "Vansh Mattraa", href: "/", parent: null,
+    { id: "home", kind: "start", group: "home", label: "HOME", title: "V", href: "/", parent: null,
       tint: "#ffd6e2", status: "start",
       blurb: "I'm Vansh. This is a map of things I have made, am making, and would like to try. Drag to pan, scroll to zoom, or click a tile to open it." },
 
@@ -180,6 +180,10 @@
     { id: "site", group: "work", label: "THIS SITE", short: "SITE", title: "Personal site", href: "/about/#site", parent: "work",
       tint: "#ffb3c7", status: "static site",
       blurb: "This page is a map drawn inside a Poincare disk, a circle that behaves like a strange curved world. Every tile is clickable, and I drew the pixel art myself." },
+
+    { id: "sig-vr", group: "work", label: "SIG-VR", short: "SIG", title: "SIG-VR", href: "/projects/#sig-vr", parent: "work",
+      tint: "#ffb3c7", status: "ongoing",
+      blurb: "I founded the ACM @ UIC Special Interest Group in VR, and I'm still leading an ongoing Unity / Meta Building Blocks spell-casting project." },
 
     { id: "probe", group: "lab", label: "PROB. NOTE", short: "PROB", title: "When a program should say 'maybe'", href: "/research/probabilistic-physics-engines.html", parent: "lab",
       tint: "#c9b8ff", status: "note",
@@ -246,6 +250,10 @@
     { id: "zerocopy", group: "ideas", label: "ZERO COPY", short: "ZERO", title: "Pictures without extra copies", href: "/ideas/#zero-copy", parent: "ideas",
       tint: "#b7e6f5", status: "idea",
       blurb: "An experiment about sending pictures between linked Unreal Engine computers without making an extra copy first." },
+
+    { id: "game-pilot", group: "ideas", label: "GAME PILOT", short: "PILOT", title: "A pilot that can play anything", href: "/ideas/#game-pilot", parent: "ideas",
+      tint: "#ffd08a", status: "idea",
+      blurb: "A local model that watches a game through whatever surfaces it can reach and decides what to press next, with one adapter per platform." },
 
     { id: "energy", group: "notes", label: "ENERGY", title: "What the solver's flag hides", href: "/writing/#solver-budget", parent: "notes",
       tint: "#a9d6f5", status: "note",

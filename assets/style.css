@@ -1,4 +1,4 @@
-/* Handmade Y2K-ish portfolio for Vansh Mattraa. No build step. */
+/* Handmade Y2K-ish portfolio for V. No build step. */
 :root {
   --cream: #fff8ec;
   --paper: #fffdf6;
@@ -440,4 +440,78 @@ body.vibe .tile-card { box-shadow: 4px 4px 0 var(--pink); }
 @media (prefers-reduced-motion: reduce) {
   .easter-toast { transition: none; }
   body.vibe .page-title { text-shadow: 2px 2px 0 var(--pink); }
+}
+
+/* ---------- studio / DAG ---------- */
+.studio-tab {
+  position: fixed; left: 18px; bottom: 18px; z-index: 120;
+  padding: 8px 11px; border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--butter); color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  cursor: pointer;
+}
+.studio-tab:hover { background: var(--pink); }
+.studio-backdrop {
+  position: fixed; inset: 0; z-index: 180;
+  background: rgba(58, 42, 80, 0.32);
+}
+.studio-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 190;
+  display: flex; flex-direction: column;
+  width: min(680px, 94vw);
+  background: var(--paper);
+  border-left: 2.5px solid var(--ink);
+  box-shadow: -8px 0 0 rgba(58, 42, 80, 0.18);
+}
+.studio-panel[hidden], .studio-backdrop[hidden] { display: none; }
+.studio-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border-bottom: 2px solid var(--ink);
+  background: var(--paper-2);
+}
+.studio-title { display: grid; gap: 2px; }
+.studio-title strong { font-family: var(--font-display); font-size: 22px; line-height: 1.1; }
+.studio-title span { font-family: var(--font-mono); font-size: 10px; color: var(--ink-2); line-height: 1.4; }
+.studio-close {
+  flex: 0 0 auto; width: 30px; height: 30px;
+  border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--pink); color: var(--ink);
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700; line-height: 1;
+  cursor: pointer;
+}
+.studio-close:hover { background: var(--butter); }
+.studio-body { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 18px; overflow: auto; }
+.studio-graph { border: 2px solid var(--line); background: #fffdf6; border-radius: 12px; padding: 8px; }
+.studio-graph svg { display: block; width: 100%; height: auto; }
+.dag-edge { stroke: var(--ink); stroke-opacity: 0.32; stroke-width: 1; }
+.dag-node rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; }
+.dag-node.is-new rect { fill: var(--butter-2); stroke: var(--hot); stroke-width: 2; }
+.dag-node text { fill: var(--ink); font-family: var(--font-mono); font-size: 10px; }
+.studio-controls { display: flex; gap: 8px; align-items: center; }
+.studio-controls input {
+  flex: 1 1 auto; min-width: 0;
+  padding: 9px 11px; border: 2px solid var(--ink); border-radius: 9px;
+  background: #fffdf6; color: var(--ink);
+  font: inherit; font-size: 13px;
+}
+.studio-controls input:focus { outline: 2px solid var(--hot); outline-offset: 1px; }
+.studio-spin { flex: 0 0 auto; font-size: 10px; }
+.studio-results { display: grid; gap: 6px; }
+.studio-result {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 8px 10px; text-align: left;
+  border: 1.5px solid var(--line); border-radius: 9px;
+  background: #fffdf6; color: var(--ink); cursor: pointer;
+  font: inherit;
+}
+.studio-result:hover, .studio-result.is-active { background: var(--butter-2); border-color: var(--ink); }
+.studio-result__label { font-size: 13px; font-weight: 700; }
+.studio-result__meta { font-family: var(--font-mono); font-size: 9px; color: var(--ink-3); text-align: right; }
+.studio-empty { margin: 0; font-size: 12px; color: var(--ink-2); }
+body.studio-open { overflow: hidden; }
+@media (max-width: 560px) {
+  .studio-tab { left: 12px; bottom: 12px; font-size: 9px; }
+  .studio-panel { width: 100vw; }
+  .studio-result__meta { display: none; }
 }
