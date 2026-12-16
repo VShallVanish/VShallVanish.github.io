@@ -10279,7 +10279,7 @@
    "peak_gib": 6.99,
    "row_type": "run",
    "source": "Ternary Bonsai 2.5 27B batch",
-   "notes": "GGUF MTP arm; 256-token decode; 8/8 extraction and 5/5 reasoning",
+   "notes": "STATUS.md second-hand; GGUF MTP arm; 256-token decode; 8/8 extraction and 5/5 reasoning",
    "quality": null
   },
   {
@@ -10296,7 +10296,7 @@
    "peak_gib": 9.41,
    "row_type": "run",
    "source": "Ternary Bonsai 2.5 27B batch",
-   "notes": "official VL+MTP loader; 256-token decode; 0.088 s TTFT",
+   "notes": "STATUS.md second-hand; official VL+MTP loader; 256-token decode; 0.088 s TTFT",
    "quality": null
   },
   {
@@ -10313,7 +10313,7 @@
    "peak_gib": 8.46,
    "row_type": "run",
    "source": "Ternary Bonsai 2.5 27B batch",
-   "notes": "text-only loader, no MTP; 256-token decode; 0.092 s TTFT",
+   "notes": "STATUS.md second-hand; text-only loader, no MTP; 256-token decode; 0.092 s TTFT",
    "quality": null
   },
   {
@@ -10330,7 +10330,7 @@
    "peak_gib": null,
    "row_type": "aggregate",
    "source": "Long-context serving campaign",
-   "notes": "280 requests; 275 completed / 276 attempted; 100 blocked cases; full suite incomplete",
+   "notes": "campaign rollup; 280 requests; 275 completed / 276 attempted; 100 blocked cases; full suite incomplete",
    "quality": null
   }
  ],
