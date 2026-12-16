@@ -407,3 +407,37 @@ img, svg, canvas { max-width: 100%; }
   margin-top: 6px; color: var(--ink-2);
   font-family: var(--font-body); font-size: 12px; line-height: 1.5;
 }
+
+.easter-toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 100;
+  display: flex; align-items: center; gap: 8px;
+  max-width: min(92vw, 440px);
+  padding: 10px 12px;
+  color: var(--ink); background: var(--paper);
+  border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-mono); font-size: 11px; line-height: 1.45;
+  opacity: 0; transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.easter-toast.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.easter-toast__msg { min-width: 0; }
+.easter-toast__close {
+  flex: 0 0 auto; padding: 3px 6px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700; line-height: 1;
+  color: var(--ink); background: var(--butter); border: 1.5px solid var(--ink); border-radius: 999px;
+  cursor: pointer;
+}
+.easter-toast__close:hover { background: var(--pink); }
+.easter-404 { margin-top: 10px; background: var(--butter); font-size: 10px; }
+
+body.vibe .window__bar { background: var(--lilac); }
+body.vibe .page-title { text-shadow: 2px 2px 0 var(--pink), 4px 4px 0 var(--butter); }
+body.vibe .pixel-btn { background: var(--butter); }
+body.vibe .tile-card { box-shadow: 4px 4px 0 var(--pink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .easter-toast { transition: none; }
+  body.vibe .page-title { text-shadow: 2px 2px 0 var(--pink); }
+}

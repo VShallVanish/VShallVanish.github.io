@@ -1,3 +1,4 @@
+# vibes, no build step, no trackers
 User-agent: *
 Allow: /
 
