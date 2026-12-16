@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vshallvanish.github.io/sitemap.xml
