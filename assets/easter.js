@@ -193,6 +193,12 @@
     document.body.appendChild(eggButton);
   }
 
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureEggHints);
+  } else {
+    ensureEggHints();
+  }
+
   document.addEventListener("keydown", function (event) {
     if (!eggPanel || eggPanel.hidden) return;
     if (isTyping(event.target)) return;
