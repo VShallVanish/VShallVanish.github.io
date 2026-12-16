@@ -229,6 +229,11 @@
     studioResults.className = "studio-results";
     studioResults.setAttribute("role", "listbox");
     studioResults.setAttribute("aria-label", "DAG results");
+    studioResults.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowDown") { event.preventDefault(); moveDagResult(1); }
+      else if (event.key === "ArrowUp") { event.preventDefault(); moveDagResult(-1); }
+      else if (event.key === "Enter") { event.preventDefault(); activateDagResult(activeDagIndex); }
+    });
 
     body.appendChild(graph);
     body.appendChild(controls);
@@ -291,7 +296,7 @@
       var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
       line.setAttribute("x1", a._x + 52);
       line.setAttribute("y1", a._y + 17);
-      line.setAttribute("x2", b._x - 52);
+      line.setAttribute("x2", b._x + 52);
       line.setAttribute("y2", b._y + 17);
       line.setAttribute("class", "dag-edge");
       svg.appendChild(line);
@@ -343,7 +348,7 @@
       button.className = "studio-result";
       button.setAttribute("role", "option");
       button.setAttribute("aria-selected", "false");
-      button.dataset.index = String(index);
+      button.dataset.id = node.id;
       var label = document.createElement("span");
       label.className = "studio-result__label";
       label.textContent = node.label;
@@ -352,7 +357,7 @@
       meta.textContent = node.href;
       button.appendChild(label);
       button.appendChild(meta);
-      button.addEventListener("click", function () { activateDagResult(index); });
+      button.addEventListener("click", function () { activateDagResult(node.id); });
       studioResults.appendChild(button);
     });
   }
@@ -365,17 +370,24 @@
     var buttons = dagVisibleResults();
     if (!buttons.length) return;
     buttons[activeDagIndex].classList.remove("is-active");
+    buttons[activeDagIndex].setAttribute("aria-selected", "false");
     activeDagIndex = (activeDagIndex + delta + buttons.length) % buttons.length;
     buttons[activeDagIndex].classList.add("is-active");
     buttons[activeDagIndex].setAttribute("aria-selected", "true");
     buttons[activeDagIndex].focus();
   }
 
-  function activateDagResult(index) {
+  function activateDagResult(value) {
     var buttons = dagVisibleResults();
     if (!buttons.length) return;
-    if (index == null || index < 0 || index >= buttons.length) index = 0;
-    var node = dagNodes[buttons[index].dataset.index];
+    var button = null;
+    if (typeof value === "number") {
+      button = buttons[value];
+    } else {
+      button = Array.prototype.find.call(buttons, function (b) { return b.dataset.id === value; });
+    }
+    if (!button) return;
+    var node = dagNodeById[button.dataset.id];
     if (!node) return;
     toggleStudio(false);
     window.location.href = node.href;
@@ -460,6 +472,8 @@
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       toggleStudio(!studioOpen);
+    } else if (event.key === "Escape" && studioOpen) {
+      toggleStudio(false);
     }
   });
 
