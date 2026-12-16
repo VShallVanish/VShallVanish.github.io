@@ -378,3 +378,10 @@ img, svg, canvas { max-width: 100%; }
   background: var(--butter-2); border: 1.5px solid var(--ink); border-left-width: 5px; border-radius: 8px;
 }
 .plain-first strong { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.03em; }
+
+.entry__lead {
+  margin: 8px 0 0; max-width: 66ch; color: var(--ink);
+  font-family: var(--font-body); font-size: 14px; line-height: 1.6;
+}
+.entry { padding-bottom: 18px; }
+.entry__title { line-height: 1.25; }

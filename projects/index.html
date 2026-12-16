@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work · Vansh Mattraa</title>
+<title>Projects · Vansh Mattraa</title>
 <meta name="description" content="Things Vansh Mattraa has built and studied: physics simulation, a Python browser, local AI tools, and visual perception research.">
 <link rel="canonical" href="https://vshallvanish.github.io/projects/">
 <meta property="og:title" content="Work · Vansh Mattraa">
@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://vshallvanish.github.io/projects/">
 <meta name="theme-color" content="#fff8ec">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261216a">
+<link rel="stylesheet" href="/assets/style.css?v=20261216c">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -28,105 +28,107 @@
 <h1 class="page-title" id="page-title">Things I've made</h1>
 <p class="lede">Some are finished. Most are finished enough. I put the ones you can poke at first, then the coursework that escaped, then a drawer of ideas I haven't built yet.</p>
 
-<div class="section-head" id="work"><h2>Built things</h2><span class="stamp">mostly in my own time</span></div>
+<div class="section-head" id="work"><h2>Projects</h2><span class="stamp">selected work</span></div>
 
-article id="phys-sim" data-tone="work">
-  <p class="plain-first"><strong>In plain words:</strong> A small physics playground where balls roll down a ramp and bump into things. It is still all numbers, but the goal is a believable little world, and that every run can be checked against the last.</p>
+<article class="entry" id="phys-sim" data-tone="work">
+  <p class="entry__lead">A small physics playground where balls roll down a ramp and bump into things. It is still all numbers, but the goal is a believable little world, and that every run can be checked against the last.</p>
   <div class="entry__top"><h3 class="entry__title">phys-sim <span class="tag">Rust · engine</span></h3></div>
-  <p>A small physics engine I'm writing in Rust. It started with spheres, a fixed timestep, and a stack I could reason about. Now it has a staged contact solver and an ensemble layer for uncertain inputs. No renderer yet; it's all numbers for now.</p>
+  <p>phys-sim I'm writing in Rust. It started with spheres, a fixed timestep, and a stack I could reason about. Now it has a staged contact solver and an ensemble layer for uncertain inputs. No renderer yet; it's all numbers for now.</p>
   <div class="entry__links"><a href="/projects/phys-sim.html">open page</a></div>
 </article>
 
-article id="vbrowser" data-tone="work">
-  <p class="plain-first"><strong>In plain words:</strong> A web browser I built from scratch in Python. It takes a web address, fetches the page, and draws the words and pictures itself instead of using an existing browser.</p>
+<article class="entry" id="vbrowser" data-tone="work">
+  <p class="entry__lead">A web browser written in Python. It takes a web address, fetches the page, and draws the words and pictures itself instead of using an existing browser.</p>
   <div class="entry__top"><h3 class="entry__title">VBrowser <span class="tag">Python · browser</span></h3></div>
   <p>I built a little browser in Python while working through Web Browser Engineering: URL parsing, HTML parsing, and a Tkinter canvas for drawing pages. It was a good way to stop treating a browser as magic.</p>
   <div class="entry__links"><a href="https://github.com/VShallVanish/VBrowser" rel="noopener">public repo</a></div>
 </article>
 
-article id="dialogue" data-tone="work">
-  <p class="plain-first"><strong>In plain words:</strong> A small experiment that lets background characters in a video game say something useful while the game is running. Thinking of a sentence happens on the side, so the game does not pause.</p>
-  <div class="entry__top"><h3 class="entry__title">A talking-pedestrian toy <span class="tag">local LLM · sidecar</span></h3></div>
+<article class="entry" id="dialogue" data-tone="work">
+  <p class="entry__lead">A small experiment that lets background characters in a video game say something useful while the game is running. Thinking of a sentence happens on the side, so the game does not pause.</p>
+  <div class="entry__top"><h3 class="entry__title">Pedestrian dialogue prototype <span class="tag">local LLM · sidecar</span></h3></div>
   <p>A sidecar for Watch Dogs 1 that gives pedestrians something to say. I split it into a fast local decision tier and a slower speech tier, so the game keeps moving while a character is still finding a sentence.</p>
 </article>
 
-article id="renderer" data-tone="work">
-  <p class="plain-first"><strong>In plain words:</strong> A graphics experiment on a Mac. I tried two ways of making a small picture fill a bigger screen, mostly to understand how pixels and shaders fit together.</p>
-  <div class="entry__top"><h3 class="entry__title">A tiny Mac renderer <span class="tag">Metal · renderer</span></h3></div>
+<article class="entry" id="renderer" data-tone="work">
+  <p class="entry__lead">A graphics experiment on a Mac. I tried two ways of making a small picture fill a bigger screen, mostly to understand how pixels and shaders fit together.</p>
+  <div class="entry__top"><h3 class="entry__title">Metal renderer experiment <span class="tag">Metal · renderer</span></h3></div>
   <p>A tiny Metal renderer I built to compare two ways of upscaling a frame on a Mac: a compute pass and a fragment pass. Mostly an excuse to spend a weekend inside shaders.</p>
 </article>
 
-article id="translator" data-tone="work">
-  <p class="plain-first"><strong>In plain words:</strong> A tool that rewrites a small program from one language into another. The point is that the rewrite has to pass a proof checker before I trust it.</p>
-  <div class="entry__top"><h3 class="entry__title">A careful code translator <span class="tag">C to Rust · proofs</span></h3></div>
+<article class="entry" id="translator" data-tone="work">
+  <p class="entry__lead">A tool that rewrites a small program from one language into another. The point is that the rewrite has to pass a proof checker before I trust it.</p>
+  <div class="entry__top"><h3 class="entry__title">C to Rust translation tool <span class="tag">C to Rust · proofs</span></h3></div>
   <p>A translator for small C programs. The interesting part isn't the translation; it's that the generated Rust has to compile as safe Rust and survive a proof checker before I call it done.</p>
 </article>
 
 <article class="entry" id="glasses-dashboard" data-tone="work">
-  <div class="entry__top"><h3 class="entry__title">A dashboard for smart glasses <span class="tag">FastAPI · smart glasses HUD</span></h3></div>
+  <div class="entry__top"><h3 class="entry__title">Smart glasses model dashboard <span class="tag">FastAPI · smart glasses HUD</span></h3></div>
   <p>A little local dashboard for ranking models and watching benchmarks, drawn for the 576 by 288 display in a pair of Even Realities G2 smart glasses. It also mirrors to a phone WebView.</p>
 </article>
 
 <article class="entry" id="fitness-client" data-tone="work">
-  <div class="entry__top"><h3 class="entry__title">A read-only fitness client <span class="tag">Node · read-only API</span></h3></div>
+  <div class="entry__top"><h3 class="entry__title">Fitness API client <span class="tag">Node · read-only API</span></h3></div>
   <p>An offline-first, read-only client for the fitness API. It can read your data; it can't change anything. Built and tested locally, not connected to an account yet.</p>
 </article>
 
-article id="site" data-tone="work">
-  <p class="plain-first"><strong>In plain words:</strong> My homepage is a map drawn inside a circle that behaves like a strange curved world. Every tile opens something I made, and I drew the little pixel pictures in code.</p>
-  <div class="entry__top"><h3 class="entry__title">This site <span class="tag">canvas · hyperbolic tiling</span></h3></div>
+<article class="entry" id="site" data-tone="work">
+  <p class="entry__lead">My homepage is a map drawn inside a circle that behaves like a strange curved world. Every tile opens something I made, and I drew the little pixel pictures in code.</p>
+  <div class="entry__top"><h3 class="entry__title">Personal site <span class="tag">canvas · hyperbolic tiling</span></h3></div>
   <p>A hand-built portfolio whose front door is a Poincare disk. Real {7,3} tiling, pixel sprites, and enough math to make a map feel like a place. See how it works over in about.</p>
   <div class="entry__links"><a href="/about/#site">how it works</a><a href="/writing/#map">the note</a></div>
 </article>
 
 
+
+<div class="section-head section--school" id="school"><h2>Class projects</h2><span class="stamp">coursework</span></div>
+
 <article class="entry" id="cs425-terrain" data-tone="school">
-  <div class="entry__top"><h3 class="entry__title">From a picture to a landscape <span class="tag">CS 425 · fall 2025</span></h3></div>
-  <p class="plain-first"><strong>In plain words:</strong> I turned a flat black-and-white picture into a 3D landscape. Bright pixels became hills, dark pixels became low ground, and you can walk the camera around it.</p>
+  <div class="entry__top"><h3 class="entry__title">Terrain mesh from a height map <span class="tag">CS 425 · fall 2025</span></h3></div>
+  <p class="entry__lead">I turned a flat black-and-white picture into a 3D landscape. Bright pixels became hills, dark pixels became low ground, and you can walk the camera around it.</p>
   <p>My computer graphics assignment: I loaded a grayscale height picture, turned each pixel into a height, and built a triangle mesh in WebGL2. I added camera controls, elevation scaling, and projection switching.</p>
 </article>
 
 <article class="entry" id="cs425-lighting" data-tone="school">
-  <div class="entry__top"><h3 class="entry__title">How light makes a shape look round <span class="tag">CS 425 · fall 2025</span></h3></div>
-  <p class="plain-first"><strong>In plain words:</strong> I added a sun and a spotlight to that landscape, then worked out how bright every pixel should be. That is what makes hills look round instead of flat.</p>
+  <div class="entry__top"><h3 class="entry__title">Per-fragment Phong lighting <span class="tag">CS 425 · fall 2025</span></h3></div>
+  <p class="entry__lead">I added a sun and a spotlight to that landscape, then worked out how bright every pixel should be. That is what makes hills look round instead of flat.</p>
   <p>I extended the terrain with computed surface normals and per-fragment Phong lighting, using a directional light and a spot light in GLSL ES 3.00.</p>
 </article>
 
 <article class="entry" id="cs425-raytracer" data-tone="school">
-  <div class="entry__top"><h3 class="entry__title">A light-bouncing picture maker <span class="tag">CS 425 · fall 2025</span></h3></div>
-  <p class="plain-first"><strong>In plain words:</strong> I wrote a small program that pretends to shoot light from the camera. The light bounces off spheres and a floor, which gives real shadows and reflections.</p>
+  <div class="entry__top"><h3 class="entry__title">Recursive ray tracer with shadows and reflections <span class="tag">CS 425 · fall 2025</span></h3></div>
+  <p class="entry__lead">I wrote a small program that pretends to shoot light from the camera. The light bounces off spheres and a floor, which gives real shadows and reflections.</p>
   <p>A separately written JavaScript and Canvas ray tracer for spheres and planes, with hard shadows, diffuse and specular lighting, and recursive reflections.</p>
 </article>
 
-<div class="section-head section--school" id="school"><h2>Coursework that escaped</h2><span class="stamp">projects that got bigger than the assignment</span></div>
 
-article id="accelerator" data-tone="school">
-  <p class="plain-first"><strong>In plain words:</strong> A class project about a simple question: if a GPU repeats the same job over and over, when does doing more at once stop making it faster?</p>
-  <div class="entry__top"><h3 class="entry__title">When repeating work stops being faster <span class="tag">CS 594 · fall 2026</span></h3></div>
+<article class="entry" id="accelerator" data-tone="school">
+  <p class="entry__lead">A class project about a simple question: if a GPU repeats the same job over and over, when does doing more at once stop making it faster?</p>
+  <div class="entry__top"><h3 class="entry__title">GPU repetition experiment <span class="tag">CS 594 · fall 2026</span></h3></div>
   <p>My final project for Advanced Accelerator Programming. I tested when making a model apply the same weights over and over stops being faster on a GPU. The short version: fewer launches and more dependent steps don't always point in the same direction.</p>
 </article>
 
-article id="perception" data-tone="school">
-  <p class="plain-first"><strong>In plain words:</strong> A study where people looked at tilted charts and compared highlighted numbers. It asks which chart shapes are easiest for the eye to read.</p>
+<article class="entry" id="perception" data-tone="school">
+  <p class="entry__lead">A study where people looked at tilted charts and compared highlighted numbers. It asks which chart shapes are easiest for the eye to read.</p>
   <div class="entry__top"><h3 class="entry__title">Graphical perception study <span class="tag">CS 526 · study</span></h3></div>
   <p>I showed people tilted charts and asked them to compare highlighted values. Twenty-one people, eighty trials each, plus the analysis and the parts the numbers couldn't settle.</p>
   <div class="entry__links"><a href="https://vshallvanish.github.io/Visualization-Study-1/" rel="noopener">open the study</a></div>
 </article>
 
-article id="crowd" data-tone="school">
-  <p class="plain-first"><strong>In plain words:</strong> An early prototype that tries to show how busy a street is through augmented-reality glasses. It stayed a prototype, but I still like the question.</p>
-  <div class="entry__top"><h3 class="entry__title">Counting a crowd with glasses <span class="tag">CS 494 · prototype</span></h3></div>
+<article class="entry" id="crowd" data-tone="school">
+  <p class="entry__lead">An early prototype that tries to show how busy a street is through augmented-reality glasses. It stayed a prototype, but I still like the question.</p>
+  <div class="entry__top"><h3 class="entry__title">Crowd density prototype <span class="tag">CS 494 · prototype</span></h3></div>
   <p>An early prototype for mapping how crowded a street is through a pair of Viture XR glasses. It stayed a prototype, but I still like the question.</p>
 </article>
 
-article id="cs342" data-tone="school">
-  <p class="plain-first"><strong>In plain words:</strong> Two class projects where two programs talk to each other over a network. Building both sides made computer networking feel much less mysterious.</p>
+<article class="entry" id="cs342" data-tone="school">
+  <p class="entry__lead">Two class projects where two programs talk to each other over a network. Building both sides made computer networking feel much less mysterious.</p>
   <div class="entry__top"><h3 class="entry__title">CS 342 projects <span class="tag">Java · client-server</span></h3></div>
   <p>Two client-server projects from my software design course. Building both sides made the protocols feel a lot less mysterious than the lectures did.</p>
 </article>
 
-article id="cs211" data-tone="school">
-  <p class="plain-first"><strong>In plain words:</strong> An early C project. I remember pointers being a lot of work, and the first time a linked list finally did what I meant.</p>
+<article class="entry" id="cs211" data-tone="school">
+  <p class="entry__lead">An early C project. I remember pointers being a lot of work, and the first time a linked list finally did what I meant.</p>
   <div class="entry__top"><h3 class="entry__title">CS 211 <span class="tag">C · early days</span></h3></div>
   <p>An early C project from CS 211. I remember pointers being a lot of work, and I remember the first time a linked list finally did what I meant.</p>
 </article>
@@ -144,6 +146,6 @@ article id="cs211" data-tone="school">
   <canvas width="168" height="168" aria-hidden="true"></canvas>
   <div class="atlas-labels"></div>
 </div>
-<script src="/assets/disk.js?v=20261216a" defer></script>
+<script src="/assets/disk.js?v=20261216c" defer></script>
 </body>
 </html>
