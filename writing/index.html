@@ -4,89 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notes · Vansh Mattraa</title>
-<meta name="description" content="Short working notes: seeded uncertainty in a deterministic physics engine, what a contact solver's stopping rule hides, and running a perception study on the web.">
+<meta name="description" content="First-person notes by Vansh Mattraa on contact solvers, uncertain inputs, a web perception study, and building this website as a Poincare disk.">
 <link rel="canonical" href="https://vshallvanish.github.io/writing/">
+<meta property="og:title" content="Notes · Vansh Mattraa">
+<meta property="og:description" content="First-person notes by Vansh Mattraa on contact solvers, uncertain inputs, a web perception study, and building this website as a Poincare disk.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vshallvanish.github.io/writing/">
+<meta name="theme-color" content="#fff8ec">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261216a">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">Vansh Mattraa <span>/ work</span></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/projects/">Projects</a>
-      <a href="/research/">Research</a>
-      <a href="/writing/" aria-current="page">Notes</a>
-      <a href="/#about">About</a>
-    </nav>
-  </div>
+<header class="site-head">
+  <a class="wordmark" href="/" aria-label="Vansh Mattraa, home"><svg viewBox="0 0 11 9" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#3a2a50"/><rect x="3" y="0" width="1" height="1" fill="#3a2a50"/><rect x="7" y="0" width="1" height="1" fill="#3a2a50"/><rect x="8" y="0" width="1" height="1" fill="#3a2a50"/><rect x="1" y="1" width="1" height="1" fill="#3a2a50"/><rect x="2" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="1" width="1" height="1" fill="#3a2a50"/><rect x="6" y="1" width="1" height="1" fill="#3a2a50"/><rect x="7" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="1" width="1" height="1" fill="#3a2a50"/><rect x="1" y="2" width="1" height="1" fill="#3a2a50"/><rect x="2" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="2" width="1" height="1" fill="#3a2a50"/><rect x="0" y="3" width="1" height="1" fill="#3a2a50"/><rect x="1" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="3" width="1" height="1" fill="#3a2a50"/><rect x="0" y="4" width="1" height="1" fill="#3a2a50"/><rect x="1" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="4" width="1" height="1" fill="#3a2a50"/><rect x="4" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="4" width="1" height="1" fill="#3a2a50"/><rect x="8" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="4" width="1" height="1" fill="#3a2a50"/><rect x="0" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="5" width="1" height="1" fill="#ffb3c7"/><rect x="3" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="5" width="1" height="1" fill="#ffb3c7"/><rect x="9" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="6" width="1" height="1" fill="#3a2a50"/><rect x="2" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="6" width="1" height="1" fill="#3a2a50"/><rect x="2" y="7" width="1" height="1" fill="#3a2a50"/><rect x="3" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="7" width="1" height="1" fill="#3a2a50"/><rect x="3" y="8" width="1" height="1" fill="#3a2a50"/><rect x="4" y="8" width="1" height="1" fill="#3a2a50"/><rect x="5" y="8" width="1" height="1" fill="#3a2a50"/><rect x="6" y="8" width="1" height="1" fill="#3a2a50"/><rect x="7" y="8" width="1" height="1" fill="#3a2a50"/></svg><span>vansh matt</span></a>
+  <nav class="site-nav" aria-label="Pages"><a href="/projects/">work</a><a href="/research/">lab</a><a href="/ideas/">ideas</a><a href="/writing/" aria-current="page">notes</a><a href="/about/">about</a></nav>
 </header>
+<main class="page" id="main">
+<section class="window">
+  <div class="window__bar"><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">notes</span><span class="window__meta">vansh matt</span></div>
+  <div class="window__body">
 
-<main id="main" class="article">
-  <p class="eyebrow">Notes</p>
-  <h1 style="font-size:clamp(2rem,4.5vw,2.8rem)">Working notes.</h1>
-  <p class="subtitle">Working notes, not polished essays. Each one describes something that ran and something that was measured.</p>
+<h1 class="page-title">Notes</h1>
+<p class="lede">Things I noticed while making other things. Mostly for me, so they ramble a little. Read over my shoulder if you like.</p>
 
-  <h2 id="ensemble-layer">Sampling uncertain inputs</h2>
-  <p class="byline">2026-12-15 · phys-sim / phys-prob</p>
-  <p>The naive way to make a physics engine stochastic is to re-draw its
-  parameters every substep. The result is jitter that looks like uncertainty but
-  carries none of its structure: the world does not have one true-but-unknown
-  gravity, and no amount of averaging would recover one. The ensemble layer
-  therefore draws each uncertain parameter exactly once per trial, before the
-  first substep, and holds it fixed for the whole trajectory.</p>
-  <p>Two consequences are tested as hard requirements. <strong>Replay</strong>:
-  the same seed reproduces the ensemble bit for bit. <strong>Locality</strong>:
-  trial <em>i</em> produces the same numbers no matter how many trials were
-  requested, so an ensemble can be grown incrementally and individual trials can
-  be re-run. The sharpest guard is the degenerate case: when every distribution
-  collapses to a constant, the ensemble must reproduce a hand-built
-  deterministic world exactly. A probabilistic layer that quietly changes the
-  physics it claims to sample fails that test.</p>
-  <p>Measured so far: free-fall ensembles match the integrator's closed form for
-  both mean and spread; first-rebound apexes track restitution with correlation
-  above 0.9 and sit about 1.15% below the ideal energy-conservation law, a bias
-  stable across the ensemble (its 5th-to-95th percentile spans only 0.12 points),
-  which points at the solver's contact response rather than at sampling noise.</p>
+<article class="note-entry" id="solver-budget">
+  <h2>What the solver's flag hides</h2>
+  <p class="note-meta">phys-sim · winter 2026</p>
+  <p><span class="drop">T</span>he first time I built a contact solver for my physics engine, I gave it a stack of spheres and waited for it to say converged. It did. I felt very clever for about a day.</p>
+  <p>Then I checked the total energy. The stack had more of it than I put in. Not a little more. The solver was taking tiny steps, checking that its error was small, and shrugging off the energy it added along the way. The little flag said I was done. It wasn't lying; it was just answering a smaller question than the one I cared about.</p>
+  <p>Now I keep a fixed-sweep version around as a control. I still like the fast one, but I like it more when I can see what it's hiding.</p>
+</article>
 
-  <h2 id="solver-budget">What a contact solver's stopping rule hides</h2>
-  <p class="byline">2026-12-15 · phys-sim, frozen v2 experiment</p>
-  <p>A sequential impulse solver stops on a tolerance, and that tolerance decides
-  both the work and the accuracy. In the frozen v2 measurement, sweeping to
-  1e-4 m/s grew the sweep count from 120 to 1345 as the stack grew from 8 to 32
-  bodies, roughly n to the 1.74, while the residual load error still ended at
-  4.80%.</p>
-  <p>The uncomfortable finding: in the 32-body stack, peak sampled kinetic energy
-  reached 5.5× the available gravitational potential energy. The solver was
-  injecting energy and its convergence flag reported nothing wrong. That is why
-  the next step is a stopping-rule intervention with matched fixed-sweep
-  controls, targeting a stated relative load accuracy, and why warm-started
-  impulses stay deferred: they would confound the accuracy and the work
-  measurements.</p>
+<article class="note-entry" id="ensemble-layer">
+  <h2>Sampling uncertain inputs</h2>
+  <p class="note-meta">phys-sim · ensemble layer</p>
+  <p><span class="drop">I</span> draw an uncertain parameter once per run, not again on every step. If I mix speeds at every step, the sphere just averages out into a blur and I can't say what caused anything. Holding one speed for a whole trajectory gives me a real distribution to look at.</p>
+  <p>It took me longer than I'd like to admit to notice that difference. Now the runs are seeded, so I can replay a hundred of them and get the same hundred. That matters more to me than the pretty histogram.</p>
+</article>
 
-  <h2 id="perception-study">Running a perception study on the web</h2>
-  <p class="byline">2026-12-15 · about the February 2026 CS 526 study</p>
-  <p>The CS 526 study asks participants to judge what percentage one highlighted
-  value is of another, across conventional 2D chart layouts and tilted spatial
-  variants. Eighty trials per participant, a slider for the response, and results
-  submitted from the browser to a Google Apps Script endpoint. Twenty-one
-  participants had responded at the time of analysis.</p>
-  <p>Three practical lessons. The report is generated by a Python analysis step
-  from the collected CSV rather than assembled by hand, so numbers and charts
-  cannot drift apart. The trials are pre-generated and fetched as JSON, which
-  keeps the experiment deterministic and re-runnable. And client-side collection
-  has one failure mode that matters: if the endpoint stops answering, data is
-  lost silently, so the endpoint needs watching during collection, not after.</p>
-</main>
+<article class="note-entry" id="perception-study">
+  <h2>Running a perception study on the web</h2>
+  <p class="note-meta">CS 526 · fall 2026</p>
+  <p><span class="drop">I</span> put a perception experiment in a browser and asked people to compare two highlighted values on tilted charts. Twenty-one people, eighty trials each. Most of the work was making the charts legible at small sizes, and making the trial order boring on purpose.</p>
+  <p>The hardest part was not the analysis. It was watching the response list fill up and wondering whether the people who got bored halfway through had already clicked through in a way that made the rest quieter. I wrote what the data could and could not support, and I tried not to fall in love with the tidy version.</p>
+</article>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Vansh Mattraa</span>
-    <span>Built as static HTML. No trackers.</span>
+<article class="note-entry" id="map">
+  <h2>A homepage inside a disk</h2>
+  <p class="note-meta">this site · december 2026</p>
+  <p><span class="drop">I</span> wanted the front door to be something to wander around, not a menu. A Poincare disk is a circle with infinite room in it: seven heptagons around the middle, and each of those has six new neighbours. It's real geometry; I didn't draw a picture of it and call it a day.</p>
+  <p>Each page lives on one tile. I can drag the map around, click a tile to pull it to the middle and read what's there, or press H to come home. If you get lost, that's part of it; the compass button is there for when being lost stops being fun.</p>
+  <p>The pixels are drawn in code, and the whole site is still a handful of static files. I like knowing where everything lives.</p>
+</article>
+
+<p class="tiny-note"><a href="/">Back to the map.</a></p>
+
   </div>
-</footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</section>
+</main>
+<div class="atlas atlas--dock" data-atlas="dock" data-current="notes">
+  <canvas width="168" height="168" aria-hidden="true"></canvas>
+  <div class="atlas-labels"></div>
+</div>
+<script src="/assets/disk.js?v=20261216a" defer></script>
 </body>
 </html>

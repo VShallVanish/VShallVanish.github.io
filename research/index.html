@@ -3,67 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research · Vansh Mattraa</title>
-<meta name="description" content="Research notes by Vansh Mattraa: a working note on probabilistic physics and game engines, and an exploratory program on evidence-backed learning.">
+<title>Lab · Vansh Mattraa</title>
+<meta name="description" content="Experiments and local-first tools by Vansh Mattraa: probabilistic physics notes, A study-notes search tool, a A local memory plugin memory plugin, and a local model bench dashboard.">
 <link rel="canonical" href="https://vshallvanish.github.io/research/">
+<meta property="og:title" content="Lab · Vansh Mattraa">
+<meta property="og:description" content="Experiments and local-first tools by Vansh Mattraa: probabilistic physics notes, A study-notes search tool, a A local memory plugin memory plugin, and a local model bench dashboard.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vshallvanish.github.io/research/">
+<meta name="theme-color" content="#fff8ec">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261216a">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">Vansh Mattraa <span>/ work</span></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/projects/">Projects</a>
-      <a href="/research/" aria-current="page">Research</a>
-      <a href="/writing/">Notes</a>
-      <a href="/#about">About</a>
-    </nav>
-  </div>
+<header class="site-head">
+  <a class="wordmark" href="/" aria-label="Vansh Mattraa, home"><svg viewBox="0 0 11 9" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#3a2a50"/><rect x="3" y="0" width="1" height="1" fill="#3a2a50"/><rect x="7" y="0" width="1" height="1" fill="#3a2a50"/><rect x="8" y="0" width="1" height="1" fill="#3a2a50"/><rect x="1" y="1" width="1" height="1" fill="#3a2a50"/><rect x="2" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="1" width="1" height="1" fill="#3a2a50"/><rect x="6" y="1" width="1" height="1" fill="#3a2a50"/><rect x="7" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="1" width="1" height="1" fill="#3a2a50"/><rect x="1" y="2" width="1" height="1" fill="#3a2a50"/><rect x="2" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="2" width="1" height="1" fill="#3a2a50"/><rect x="0" y="3" width="1" height="1" fill="#3a2a50"/><rect x="1" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="3" width="1" height="1" fill="#3a2a50"/><rect x="0" y="4" width="1" height="1" fill="#3a2a50"/><rect x="1" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="4" width="1" height="1" fill="#3a2a50"/><rect x="4" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="4" width="1" height="1" fill="#3a2a50"/><rect x="8" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="4" width="1" height="1" fill="#3a2a50"/><rect x="0" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="5" width="1" height="1" fill="#ffb3c7"/><rect x="3" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="5" width="1" height="1" fill="#ffb3c7"/><rect x="9" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="6" width="1" height="1" fill="#3a2a50"/><rect x="2" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="6" width="1" height="1" fill="#3a2a50"/><rect x="2" y="7" width="1" height="1" fill="#3a2a50"/><rect x="3" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="7" width="1" height="1" fill="#3a2a50"/><rect x="3" y="8" width="1" height="1" fill="#3a2a50"/><rect x="4" y="8" width="1" height="1" fill="#3a2a50"/><rect x="5" y="8" width="1" height="1" fill="#3a2a50"/><rect x="6" y="8" width="1" height="1" fill="#3a2a50"/><rect x="7" y="8" width="1" height="1" fill="#3a2a50"/></svg><span>vansh matt</span></a>
+  <nav class="site-nav" aria-label="Pages"><a href="/projects/">work</a><a href="/research/" aria-current="page">lab</a><a href="/ideas/">ideas</a><a href="/writing/">notes</a><a href="/about/">about</a></nav>
 </header>
+<main class="page" id="main">
+<section class="window">
+  <div class="window__bar"><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">lab drawer</span><span class="window__meta">vansh matt</span></div>
+  <div class="window__body">
 
-<main id="main">
-  <section class="hero" style="padding-bottom:1.5rem">
-    <div class="wrap">
-      <p class="eyebrow">Research</p>
-      <h1 style="font-size:clamp(2rem,5vw,3.2rem)">Research notes.</h1>
-      <p class="lede">These are working notes, not published papers. Each one separates what has been measured from what is only proposed.</p>
-    </div>
-  </section>
+<h1 class="page-title">Lab</h1>
+<p class="lede">Small experiments and tools. Some are notes; some are code I run on my laptop. I add to this when something turns into a question I want to keep.</p>
 
-  <section>
-    <div class="wrap">
-      <div class="rows">
-        <a class="row" href="/research/probabilistic-physics-engines.html">
-          <time datetime="2026-12-15">2026-12-15</time>
-          <span>
-            <h3>Probabilistic physics and game engines</h3>
-            <p>What it means for a rigid-body engine to return a distribution: three families of approaches, a seeded ensemble implementation, measured results, and one explicitly untested hypothesis.</p>
-          </span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="row" href="/projects/">
-          <time>ongoing</time>
-          <span>
-            <h3>Evidence-backed learning</h3>
-            <p>An exploratory program toward a learner model with provenance for every claim about what someone knows. No shipped artifact yet; listed here so the direction is on record.</p>
-          </span>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-      <div class="note" style="margin-top:2rem">Status of everything on this page: working notes, not peer-reviewed, not submitted to a venue. The learning direction below is earlier still: no shipped artifact yet.</div>
-    </div>
-  </section>
-</main>
+article id="probe" data-tone="lab">
+  <p class="plain-first"><strong>In plain words:</strong> A short note asking: what if a physics program answered with a range of likely results instead of one exact number? I am writing it while I build phys-sim.</p>
+  <div class="entry__top"><h3 class="entry__title">Probabilistic physics engines <span class="tag">note</span></h3></div>
+  <p>What would it mean for a rigid-body engine to answer with a distribution instead of a single trajectory? A note I'm writing while I build phys-sim.</p>
+  <div class="entry__links"><a href="/research/probabilistic-physics-engines.html">read the note</a></div>
+</article>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Vansh Mattraa</span>
-    <span>Built as static HTML. No trackers.</span>
+article id="study-search" data-tone="lab">
+  <p class="plain-first"><strong>In plain words:</strong> A local search tool for books and class notes. It reads the pages, answers questions, and shows exactly where each answer came from. It stays on my computer.</p>
+  <div class="entry__top"><h3 class="entry__title">A study-notes search tool <span class="tag">Python · local RAG</span></h3></div>
+  <p>A local RAG setup that reads EPUBs and class PDFs and answers with citations. It runs against local models and keeps its index on disk. Parked for now while I figure out how to split it into smaller pieces.</p>
+</article>
+
+article id="memory-tool" data-tone="lab">
+  <p class="plain-first"><strong>In plain words:</strong> A plugin that lets my local tools remember what happened in an earlier session. The memory stays on my laptop instead of going to a company's server.</p>
+  <div class="entry__top"><h3 class="entry__title">A local memory plugin <span class="tag">memory provider plugin</span></h3></div>
+  <p>A memory provider plugin for Hermes Agent. It keeps context on my machine, so my local tools can remember what happened in an earlier session without sending it anywhere else.</p>
+</article>
+
+article id="model-board" data-tone="lab">
+  <p class="plain-first"><strong>In plain words:</strong> A small scoreboard for AI models running on my laptop. It runs short, fair tests and keeps the raw results where I can look at them.</p>
+  <div class="entry__top"><h3 class="entry__title">A model leaderboard <span class="tag">local models · leaderboard</span></h3></div>
+  <p>A tiny leaderboard for models running on my laptop: three model families, capped runs, and a lot of waiting for the fan to settle. It keeps the raw results where I can see them.</p>
+</article>
+
+<div class="callout">
+  <p>The ideas I haven't built yet live in a separate drawer.</p>
+  <a href="/ideas/">peek inside</a>
+</div>
+<p class="tiny-note">Or go back to the <a href="/">map</a>.</p>
+
   </div>
-</footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</section>
+</main>
+<div class="atlas atlas--dock" data-atlas="dock" data-current="lab">
+  <canvas width="168" height="168" aria-hidden="true"></canvas>
+  <div class="atlas-labels"></div>
+</div>
+<script src="/assets/disk.js?v=20261216a" defer></script>
 </body>
 </html>

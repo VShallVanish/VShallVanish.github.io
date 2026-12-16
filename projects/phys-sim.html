@@ -3,103 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>phys-sim · deterministic physics with a measured uncertainty layer</title>
-<meta name="description" content="A private Rust physics workspace: deterministic sphere dynamics, seeded ensembles, a fixed-clock game loop, and every claim backed by a reproducible artifact.">
+<title>phys-sim · Vansh Mattraa</title>
+<meta name="description" content="phys-sim is a small experimental Rust physics engine: staged contact solving, deterministic runs, and an ensemble layer for uncertain inputs.">
 <link rel="canonical" href="https://vshallvanish.github.io/projects/phys-sim.html">
+<meta property="og:title" content="phys-sim · Vansh Mattraa">
+<meta property="og:description" content="phys-sim is a small experimental Rust physics engine: staged contact solving, deterministic runs, and an ensemble layer for uncertain inputs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vshallvanish.github.io/projects/phys-sim.html">
+<meta name="theme-color" content="#fff8ec">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261216a">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">Vansh Mattraa <span>/ work</span></a>
-    <nav class="nav" aria-label="Primary">
-      <a href="/projects/" aria-current="page">Projects</a>
-      <a href="/research/">Research</a>
-      <a href="/writing/">Notes</a>
-      <a href="/#about">About</a>
-    </nav>
-  </div>
+<header class="site-head">
+  <a class="wordmark" href="/" aria-label="Vansh Mattraa, home"><svg viewBox="0 0 11 9" width="22" height="22" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#3a2a50"/><rect x="3" y="0" width="1" height="1" fill="#3a2a50"/><rect x="7" y="0" width="1" height="1" fill="#3a2a50"/><rect x="8" y="0" width="1" height="1" fill="#3a2a50"/><rect x="1" y="1" width="1" height="1" fill="#3a2a50"/><rect x="2" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="1" width="1" height="1" fill="#3a2a50"/><rect x="6" y="1" width="1" height="1" fill="#3a2a50"/><rect x="7" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="1" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="1" width="1" height="1" fill="#3a2a50"/><rect x="1" y="2" width="1" height="1" fill="#3a2a50"/><rect x="2" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="2" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="2" width="1" height="1" fill="#3a2a50"/><rect x="0" y="3" width="1" height="1" fill="#3a2a50"/><rect x="1" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="3" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="3" width="1" height="1" fill="#3a2a50"/><rect x="0" y="4" width="1" height="1" fill="#3a2a50"/><rect x="1" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="4" width="1" height="1" fill="#3a2a50"/><rect x="4" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="4" width="1" height="1" fill="#3a2a50"/><rect x="8" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="4" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="4" width="1" height="1" fill="#3a2a50"/><rect x="0" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="2" y="5" width="1" height="1" fill="#ffb3c7"/><rect x="3" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="5" width="1" height="1" fill="#ffb3c7"/><rect x="9" y="5" width="1" height="1" fill="#9fe3cd"/><rect x="10" y="5" width="1" height="1" fill="#3a2a50"/><rect x="1" y="6" width="1" height="1" fill="#3a2a50"/><rect x="2" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="3" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="6" width="1" height="1" fill="#9fe3cd"/><rect x="9" y="6" width="1" height="1" fill="#3a2a50"/><rect x="2" y="7" width="1" height="1" fill="#3a2a50"/><rect x="3" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="4" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="5" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="6" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="7" y="7" width="1" height="1" fill="#9fe3cd"/><rect x="8" y="7" width="1" height="1" fill="#3a2a50"/><rect x="3" y="8" width="1" height="1" fill="#3a2a50"/><rect x="4" y="8" width="1" height="1" fill="#3a2a50"/><rect x="5" y="8" width="1" height="1" fill="#3a2a50"/><rect x="6" y="8" width="1" height="1" fill="#3a2a50"/><rect x="7" y="8" width="1" height="1" fill="#3a2a50"/></svg><span>vansh matt</span></a>
+  <nav class="site-nav" aria-label="Pages"><a href="/projects/" aria-current="page">work</a><a href="/research/">lab</a><a href="/ideas/">ideas</a><a href="/writing/">notes</a><a href="/about/">about</a></nav>
 </header>
+<main class="page" id="main">
+<section class="window">
+  <div class="window__bar"><span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window__title">work / phys-sim</span><span class="window__meta">vansh matt</span></div>
+  <div class="window__body">
 
-<main id="main" class="article">
-  <p class="eyebrow">Private project · Rust · 2026</p>
-  <h1>phys-sim</h1>
-  <p class="subtitle">A deterministic sphere-dynamics engine with a seeded uncertainty layer. The numbers below come from recorded local measurements.</p>
-  <p class="byline">Updated 2026-12-15 · local repository, not published</p>
+<h1 class="page-title">phys-sim</h1>
+<p class="lede">A small Rust physics engine I'm building to see how much I can trust a simulation. Right now it's spheres, a fixed timestep, and a lot of tests.</p>
 
-  <h2>What it is</h2>
-  <p>phys-sim is a cargo workspace built around one question: what does a
-  simulation actually guarantee, and what happens to that guarantee when the inputs
-  are uncertain? The crates carrying the measurements below are:</p>
-  <ul>
-    <li><strong>phys-core</strong>: vectors, math, and fixed-step accumulation. No unsafe code.</li>
-    <li><strong>phys-dynamics</strong>: the world, broadphase, and the sequential contact solver.</li>
-    <li><strong>phys-prob</strong>: seeded ensembles over uncertain inputs. The measurements below come from here.</li>
-    <li><strong>phys-game</strong>: a fixed clock, recorded input streams, and episode outcomes instead of raw positions.</li>
-    <li><strong>phys-sandbox</strong>: the headless runner that produces the frozen legacy trace.</li>
-    <li><strong>phys-bench</strong>: the measurement harness and the analytic oracle.</li>
-  </ul>
+<p>I wanted a solver I could reason about from the bottom up, without pulling in a physics crate and hoping. The first goal is a stack of spheres whose behaviour is pinned down by tests. Then I can break it on purpose and know what changed.</p>
 
-  <h2>Design invariants</h2>
-  <ul>
-    <li><code>unsafe_code = "forbid"</code> across the whole workspace.</li>
-    <li>Everything replays from an explicit seed. There is no global random state and no OS entropy in the probabilistic layer.</li>
-    <li>A frozen 2,400-step legacy trace must stay byte-identical across changes. Its sha256 (<code>8358507b…</code>) was re-verified on 2026-12-15 after the uncertainty layer landed.</li>
-    <li>Every claim passes the same gate first: <code>cargo fmt</code>, clippy with warnings denied, locked workspace tests, and a locked release build. Current state: 68 tests green.</li>
-  </ul>
+<div class="section-head"><h2>What's in it</h2><span class="stamp">still in the workshop</span></div>
+<p><strong>Staged contacts.</strong> Position first, then velocity, with a small sweep budget. I keep a fixed-sweep version around as a control, because the fast version has a habit of hiding the energy it adds.</p>
+<p><strong>An ensemble layer.</strong> Uncertain inputs are drawn once per run, not again at every step. Runs are seeded, so a hundred of them can be replayed bit for bit.</p>
+<p><strong>No renderer yet.</strong> For now it's numbers and traces. I'd rather get the numbers right first.</p>
 
-  <h2>Measured results</h2>
+<div class="callout">
+  <p>It's experimental. Some days the interesting result is that it doesn't work yet.</p>
+  <a href="/projects/#phys-sim">back to the work drawer</a>
+</div>
+<p class="tiny-note">Or wander back to the <a href="/">map</a>.</p>
 
-  <h3>Rebound heights vs the ideal law</h3>
-  <p>Two thousand spheres were dropped from 2 m with restitution drawn uniformly
-  from [0.5, 0.9] at a 1/240 s substep. Energy conservation predicts the first
-  rebound apex at <code>r + e²(h − r)</code>. All 2,000 first rebounds completed
-  inside the horizon, and the measured apexes sit on average <strong>1.15% below
-  the ideal</strong> (5th percentile −1.20%, 95th percentile −1.08%). The bias is
-  stable across the ensemble, which points at the solver's contact response rather
-  than at sampling noise.</p>
-
-  <h3>Does control matter? A paired game experiment</h3>
-  <p>One thousand twenty-four <em>paired</em> episodes: the same launch draw
-  (vx ~ N(0, 4) m/s) runs twice, once under a centre-seeking controller and once
-  with no input at all, on a bounded 3 m strip with a 720-tick budget. The
-  controller survives <strong>96.5%</strong> of episodes; the bare episode
-  survives <strong>70.7%</strong>. The controller helped 264 episodes, hurt 0,
-  and left 760 unchanged: 724 where both arms reached the budget, 36 where both
-  lost the ball early.</p>
-
-  <h3>Contact-solver budget, frozen experiment</h3>
-  <p>A frozen v2 measurement of the solver's stopping rule, kept as an artifact so
-  the numbers cannot drift:</p>
-  <table>
-    <tr><th>Stack size</th><th class="num">Sweeps to 1e-4 m/s</th><th class="num">Residual load error</th></tr>
-    <tr><td>8 bodies</td><td class="num">120</td><td class="num">1.06%</td></tr>
-    <tr><td>16 bodies</td><td class="num">408</td><td class="num">2.31%</td></tr>
-    <tr><td>32 bodies</td><td class="num">1345</td><td class="num">4.80%</td></tr>
-  </table>
-  <p>Sweep cost grows roughly as n<sup>1.74</sup> while load error still ends at
-  4.80%. The uncomfortable part: in the 32-body stack, peak sampled kinetic
-  energy reached <strong>5.5×</strong> the available gravitational potential
-  energy. The solver was injecting energy, and its convergence flag reported
-  nothing wrong. The next step is a stopping-rule intervention with matched
-  fixed-sweep controls; warm-started impulses stay deferred so they cannot
-  confound that result.</p>
-
-  <div class="note">Status: private and local. The repository is not published and
-  the numbers above come from artifacts kept on one machine. Nothing here is
-  peer-reviewed, and the engine's own documentation labels the frozen experiment
-  as exactly that: frozen.</div>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> Vansh Mattraa</span>
-    <span>Built as static HTML. No trackers.</span>
   </div>
-</footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</section>
+</main>
+<div class="atlas atlas--dock" data-atlas="dock" data-current="work">
+  <canvas width="168" height="168" aria-hidden="true"></canvas>
+  <div class="atlas-labels"></div>
+</div>
+<script src="/assets/disk.js?v=20261216a" defer></script>
 </body>
 </html>
