@@ -160,8 +160,8 @@
       tint: "#9fe3cd", status: "Rust engine",
       blurb: "I'm writing a physics engine in Rust. Balls roll down a ramp and bump into things, and every run is compared with the last one to check that it behaves the same way." },
     { id: "vbrowser", group: "work", label: "BROWSER", title: "VBrowser", href: "https://github.com/VShallVanish/VBrowser", parent: "work",
-      tint: "#a9d6f5", status: "Python · 2025",
-      blurb: "I built a web browser in Python while working through a book. It reads a web address, fetches the page, and draws the words and pictures itself." },
+      tint: "#a9d6f5", status: "CS 398 · fall 2024",
+      blurb: "I built a text-mode web browser in Python while working through a book. It fetches pages over raw sockets, parses HTML, and lays out text with simple styles. It does not draw images or apply CSS yet." },
     { id: "dialogue", group: "work", label: "DIALOGUE", title: "Pedestrian dialogue prototype", href: "/projects/#dialogue", parent: "work",
       tint: "#c9b8ff", status: "prototype",
       blurb: "A small experiment: local language models give background characters in a game something to say while the game itself keeps moving smoothly." },
@@ -169,7 +169,7 @@
       tint: "#ffd6e2", status: "prototype",
       blurb: "A small graphics experiment where I tried two ways of making a low-resolution picture look bigger on a Mac." },
     { id: "translator", group: "work", label: "TRANSLATOR", title: "C to Rust translation tool", href: "/projects/#translator", parent: "work",
-      tint: "#ffd08a", status: "experiment",
+      tint: "#ffd08a", status: "CS 487 · fall 2026",
       blurb: "A tool that rewrites small programs from one language into another, then asks a proof checker whether the rewrite really means the same thing." },
     { id: "glasses", group: "work", label: "GLASSES", short: "HUD", title: "Smart glasses model dashboard", href: "/projects/#glasses-dashboard", parent: "work",
       tint: "#b7e6f5", status: "local tool",
@@ -207,16 +207,16 @@
       tint: "#ffd08a", status: "CS 594",
       blurb: "A class project about a simple question: at what point does asking a GPU to repeat the same job stop saving time?" },
     { id: "perception", group: "school", label: "PERCEPTION", short: "PERCEP", title: "Which charts are easiest to read?", href: "https://vshallvanish.github.io/Visualization-Study-1/", parent: "school",
-      tint: "#ffd6e2", status: "CS 526",
+      tint: "#ffd6e2", status: "CS 526 · spring 2026",
       blurb: "A study where people compared highlighted numbers on tilted charts, to see which chart shapes are easiest for the eye to follow." },
     { id: "crowd", group: "school", label: "CROWD", title: "Crowd density prototype", href: "/projects/#crowd", parent: "school",
-      tint: "#b7e6f5", status: "CS 494",
+      tint: "#b7e6f5", status: "CS 494 · spring 2026",
       blurb: "An early prototype that tries to show how busy a street is through augmented-reality glasses." },
     { id: "cs342", group: "school", label: "CS 342", title: "Two Java client-server programs", href: "/projects/#cs342", parent: "school",
-      tint: "#c9b8ff", status: "Java",
+      tint: "#c9b8ff", status: "CS 342 · spring 2024",
       blurb: "Two class projects where two programs talk to each other over a network. A good excuse to learn what a socket actually does." },
     { id: "cs211", group: "school", label: "CS 211", title: "An early C project", href: "/projects/#cs211", parent: "school",
-      tint: "#9fe3cd", status: "C",
+      tint: "#9fe3cd", status: "CS 211 · fall 2023",
       blurb: "One of my first C projects. I remember pointers being a lot of work." },
 
     { id: "learner", group: "ideas", label: "LEARNER", title: "A tutor with receipts", href: "/ideas/#learner", parent: "ideas",
@@ -537,6 +537,7 @@
         an.addEventListener("click", function (ev) {
           if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
           if (typeof ev.button === "number" && ev.button !== 0) return;
+          if (ev.detail === 0) return; // keyboard activation should follow the href
           ev.preventDefault();
           select(node);
         });
